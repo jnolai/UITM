@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Q&amp;A Survey | Kajian Sistem Digital</title>
+  <title>Q&amp;A Survey | DBKL Core System (DCoS)</title>
   <style>
     :root {
       --bg: #e7eef7;
@@ -321,8 +321,8 @@
 <body>
   <div class="phone-frame">
     <div class="top-bar">
-      <button type="button" class="icon-btn" title="Menu" onclick="jumpToFirstUnanswered()">☰</button>
-      <div class="top-title">Q&amp;A Survey</div>
+      <button type="button" class="icon-btn" title="Jump to unanswered" onclick="jumpToFirstUnanswered()">☰</button>
+      <div class="top-title">DCoS Survey</div>
       <button type="button" class="icon-btn" title="Status Web App" onclick="checkApiHealth()">🔔</button>
     </div>
 
@@ -340,7 +340,7 @@
           <div class="author">
             <div class="avatar">Ui</div>
             <div>
-              <div class="author-name" id="secTitle">Bahagian A · Demografi</div>
+              <div class="author-name" id="secTitle">Section A · Demographic Profile</div>
               <div class="author-meta">
                 <span class="status-dot" id="apiDot"></span>
                 <span id="apiText">Menyemak Web App...</span>
@@ -362,14 +362,14 @@
         </div>
 
         <div class="done-box" id="doneBox">
-          <h3>Terima Kasih!</h3>
-          <p id="doneMsg">Jawapan anda telah dihantar ke Google Sheet (Data_Responden).</p>
+          <h3>Thank You!</h3>
+          <p id="doneMsg">Your responses have been submitted to Google Sheet (Data_Responden).</p>
           <button type="button" class="submit-btn" onclick="resetSurvey()">Isi Responden Baharu</button>
         </div>
 
         <div class="tags">
-          <span>#Data_Responden</span>
-          <span id="tagSection">#BahagianA</span>
+          <span>#DBKL_DCoS</span>
+          <span id="tagSection">#SectionA</span>
           <span>#UiTM</span>
         </div>
 
@@ -396,44 +396,164 @@
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxdIQgpwLr4ZhNGviayV4vtWe0mJOsFALMjuKzasJIJdMYq4EgNTERLsX_F7pSY1SCGKA/exec";
 
     const likertOptions = [
-      { value: "1", label: "1 · Sangat Tidak Setuju" },
-      { value: "2", label: "2 · Tidak Setuju" },
+      { value: "1", label: "1 · Strongly Disagree" },
+      { value: "2", label: "2 · Disagree" },
       { value: "3", label: "3 · Neutral" },
-      { value: "4", label: "4 · Setuju" },
-      { value: "5", label: "5 · Sangat Setuju" }
+      { value: "4", label: "4 · Agree" },
+      { value: "5", label: "5 · Strongly Agree" }
     ];
 
     const questions = [
-      // Bahagian A (10)
-      { key: "A1_Gender", sec: 0, secLabel: "Bahagian A · Demografi", text: "A1. Jantina / Gender", options: ["Male", "Female"] },
-      { key: "A2_Age", sec: 0, secLabel: "Bahagian A · Demografi", text: "A2. Umur / Age", options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"] },
-      { key: "A3_Marital_Status", sec: 0, secLabel: "Bahagian A · Demografi", text: "A3. Status Perkahwinan / Marital Status", options: ["Single", "Married", "Single Parent", "Widowed"] },
-      { key: "A4_Number_of_Children", sec: 0, secLabel: "Bahagian A · Demografi", text: "A4. Bilangan Anak / Number of Children", options: ["0 Child", "1 Child", "2 Child", "3 Child", "4 Child", "5 or more"] },
-      { key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Bahagian A · Demografi", text: "A5. Umur Anak Bongsu / Age of Youngest Child", options: ["Below 1 year", "1-2 years", "3-4 years", "5-6 years", "7 years and above", "Not Applicable"] },
-      { key: "A6_Department", sec: 0, secLabel: "Bahagian A · Demografi", text: "A6. Jabatan / Department", options: ["Finance Department", "Licensing Department", "Administrative Department", "Property Department", "Others"] },
-      { key: "A7_Profession_Category", sec: 0, secLabel: "Bahagian A · Demografi", text: "A7. Kategori Jawatan / Profession Category", options: ["Staff", "Officer", "Finance Officer", "Accountant", "Information Technology Officer", "Supervisor", "Manager", "Others"] },
-      { key: "A8_Work_Schedule", sec: 0, secLabel: "Bahagian A · Demografi", text: "A8. Jadual Kerja / Work Schedule", options: ["Normal Office Hours", "Shift Duty (Morning / Evening / Night)", "Irregular Working Hours / Flexible"] },
-      { key: "A9_Years_of_Service", sec: 0, secLabel: "Bahagian A · Demografi", text: "A9. Tempoh Perkhidmatan / Years of Service", options: ["Less than 1 year", "1-5 years", "6-10 years", "11-15 years", "More than 15 years"] },
-      { key: "A10_Use_of_Workplace", sec: 0, secLabel: "Bahagian A · Demografi", text: "A10. Status Penggunaan Sistem / Use of Workplace", options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by System"] },
+      // SECTION A: DEMOGRAPHIC PROFILE (10)
+      {
+        key: "A1_Gender", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A1. Gender",
+        options: ["Male", "Female"]
+      },
+      {
+        key: "A2_Age", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A2. Age",
+        options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"]
+      },
+      {
+        key: "A3_Marital_Status", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A3. Marital Status",
+        options: ["Married", "Divorce", "Single Parent", "Widowed"]
+      },
+      {
+        key: "A4_Number_of_Children", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A4. Number of Children",
+        options: ["1 Child", "2 Child", "3 Child", "4 Child"]
+      },
+      {
+        key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A5. Age of Youngest Child",
+        options: ["Below 1 year", "1–2 years", "3–4 years", "5–6 years", "7 years and above"]
+      },
+      {
+        key: "A6_Department", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A6. Department or Unit",
+        options: [
+          "Finance Department",
+          "Enforcement Department",
+          "Administrative Department",
+          "Property Department",
+          "Health Department",
+          "Licensing Department",
+          "Others"
+        ]
+      },
+      {
+        key: "A7_Profession_Category", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A7. Profession Category?",
+        options: [
+          "Staff",
+          "Officer",
+          "Finance Officer",
+          "Information Technology Officer",
+          "Manager",
+          "Supervisor",
+          "Accountant"
+        ]
+      },
+      {
+        key: "A8_Work_Schedule", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A8. Work Schedule?",
+        options: [
+          "Normal Office Hours",
+          "Shift Duty ( Morning / Evening / Night )",
+          "Irregular Working Hours (Waktu Kerja Anjal)"
+        ]
+      },
+      {
+        key: "A9_Years_of_Service", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A9. Years of Service?",
+        options: ["Less than 1 year", "1–5 years", "6–10 years", "11–15 years", "More than 15 years"]
+      },
+      {
+        key: "A10_Use_of_Workplace", sec: 0, secLabel: "Section A · Demographic Profile",
+        text: "A10. Use of workplace?",
+        options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by Workplace"]
+      },
 
-      // Bahagian B (10)
-      ...["Replace Manual", "No Transition Stress", "Committed Procedures", "Digital More Efficient", "Adapt Tech Changes", "Actively Use Modules", "Easy Access", "Sufficient Skills", "Willing Learn New", "Confident Upgrades"].map((lbl, i) => ({
-        key: `B${i + 1}`, sec: 1, secLabel: "Bahagian B · Kesediaan", text: `B${i + 1}. Penilaian kesediaan sistem (${lbl})?`, options: likertOptions
+      // SECTION B: SYSTEM READINESS AND ACCESSIBILITY OF THE DBKL CORE SYSTEM (DCoS) (10)
+      ...[
+        "I am ready to use DCoS fully to replace manual methods.",
+        "The transition to digital systems does not cause stress to me.",
+        "I am committed to following all electronic procedures in DCoS.",
+        "I am confident that digital systems are more efficient than physical record methods.",
+        "I easily adapt to technological changes in the office.",
+        "I actively use digital financial modules in my daily tasks.",
+        "I can easily access DCoS whenever needed to perform my daily work tasks.",
+        "I have sufficient knowledge and skills to use DCoS effectively.",
+        "I am willing to learn new functions or modules introduced in DCoS.",
+        "I am confident in using DCoS effectively even when system changes or upgrades are introduced."
+      ].map((qText, i) => ({
+        key: `B${i + 1}`,
+        sec: 1,
+        secLabel: "Section B · System Readiness",
+        text: `B${i + 1}. ${qText}`,
+        options: likertOptions
       })),
 
-      // Bahagian C (10)
-      ...["User Friendly UI", "Rapid Response", "Stable Operation", "Accurate Info", "Module Integration", "Low Latency Peak", "Consistent Performance", "Reliable Security", "Quick Retrieval", "High Tech Quality"].map((lbl, i) => ({
-        key: `C${i + 1}`, sec: 2, secLabel: "Bahagian C · Kualiti", text: `C${i + 1}. Penilaian kualiti sistem (${lbl})?`, options: likertOptions
+      // SECTION C: SYSTEM QUALITY OF THE DBKL CORE SYSTEM (DCoS) (10)
+      ...[
+        "The DCoS interface is user-friendly and easy to navigate.",
+        "DCoS provides a rapid response when processing transactions.",
+        "DCoS operates stably without frequent technical disruptions.",
+        "Financial information generated by DCoS is always accurate.",
+        "Integration between modules in DCoS works very well.",
+        "DCoS rarely experiences latency during peak hours.",
+        "DCoS maintains consistent system performance during routine financial operations.",
+        "DCoS provides reliable security features to protect financial records.",
+        "Financial reports and records in DCoS can be retrieved quickly when needed.",
+        "Overall, DCoS demonstrates high technical quality in supporting financial operations."
+      ].map((qText, i) => ({
+        key: `C${i + 1}`,
+        sec: 2,
+        secLabel: "Section C · System Quality",
+        text: `C${i + 1}. ${qText}`,
+        options: likertOptions
       })),
 
-      // Bahagian D (10)
-      ...["Suitable PC", "Stable Internet", "Sufficient Terminals", "Hardware Condition", "No Interruptions", "Reliable Access", "Smooth Network", "Efficient Transactions", "Consistent Services", "Overall Infra Support"].map((lbl, i) => ({
-        key: `D${i + 1}`, sec: 3, secLabel: "Bahagian D · Infrastruktur", text: `D${i + 1}. Penilaian infrastruktur (${lbl})?`, options: likertOptions
+      // SECTION D: QUALITY OF WORKPLACE TECHNICAL INFRASTRUCTURE SUFFICIENCY (10)
+      ...[
+        "The computer provided is suitable for running DCoS applications.",
+        "The internet connection in the office is always stable and fast.",
+        "The number of computer terminals in my department is sufficient for all staff.",
+        "Support hardware such as printers and scanners are always in good condition.",
+        "Existing workplace infrastructure supports system access without interruptions.",
+        "DCoS access is reliable at my workplace.",
+        "Network connectivity supports smooth DCoS operations.",
+        "The workplace network supports efficient financial transactions.",
+        "The technical infrastructure ensures consistent access to DCoS financial services.",
+        "Overall, the quality of the workplace technical infrastructure effectively supports my daily work using DCoS."
+      ].map((qText, i) => ({
+        key: `D${i + 1}`,
+        sec: 3,
+        secLabel: "Section D · Technical Infrastructure",
+        text: `D${i + 1}. ${qText}`,
+        options: likertOptions
       })),
 
-      // Bahagian E (10)
-      ...["Shorter Time", "Reduce Errors", "Complete Efficiently", "More Transactions", "Reduce Manual Reliance", "Achieve KPI", "Improve Accuracy", "Manage Workloads", "Higher Output Quality", "Reduce Delays"].map((lbl, i) => ({
-        key: `E${i + 1}`, sec: 4, secLabel: "Bahagian E · Kecekapan", text: `E${i + 1}. Penilaian kecekapan kerja (${lbl})?`, options: likertOptions
+      // SECTION E: WORK EFFICIENCY AMONG STAFF (10)
+      ...[
+        "Using DCoS allows me to complete tasks in a shorter time.",
+        "I can reduce data entry errors through DCoS.",
+        "DCoS helps me complete my financial tasks more efficiently.",
+        "DCoS increases the number of transactions I can process in a day.",
+        "DCoS helps me reduce my reliance on manual processes.",
+        "I can achieve annual work performance targets more easily with DCoS.",
+        "DCoS improves my accuracy in handling financial records and transactions.",
+        "I am able to manage higher workloads more effectively with the support of DCoS.",
+        "Overall, the quality of my work output has increased with the use of DCoS.",
+        "DCoS reduces delays in completing routine financial workflows."
+      ].map((qText, i) => ({
+        key: `E${i + 1}`,
+        sec: 4,
+        secLabel: "Section E · Work Efficiency",
+        text: `E${i + 1}. ${qText}`,
+        options: likertOptions
       }))
     ];
 
@@ -443,7 +563,7 @@
     function renderQuestion() {
       const q = questions[currentIndex];
       document.getElementById("secTitle").textContent = q.secLabel;
-      document.getElementById("tagSection").textContent = `#Bahagian${["A","B","C","D","E"][q.sec]}`;
+      document.getElementById("tagSection").textContent = `#Section${["A","B","C","D","E"][q.sec]}`;
       document.getElementById("qText").textContent = q.text;
       document.getElementById("qCounter").textContent = `${currentIndex + 1} / ${questions.length}`;
       document.getElementById("navInfo").textContent = `Soalan ${currentIndex + 1} daripada ${questions.length}`;
