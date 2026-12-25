@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCoS DBKL Research Questionnaire — Interactive Google Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            uitm: {
+              purple: '#5A2D82',
+              dark: '#3B1B59',
+              gold: '#F2B705',
+              soft: '#F4EFFA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(90, 45, 130, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(242, 183, 5, 0.14), transparent 34%),
+        #F0EBF8;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .likert-pill input:checked + span {
+      background-color: #5A2D82;
+      color: #ffffff;
+      border-color: #5A2D82;
+      box-shadow: 0 4px 12px rgba(90, 45, 130, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+  <!-- Top Google-Forms-inspired App Bar -->
+  <header class="sticky top-0 z-30 glass-card border-b border-purple-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-uitm-purple text-white flex items-center justify-center font-bold text-sm shrink-0 shadow">
+          UiTM
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold text-slate-900 truncate">
+            DBKL DCoS Effectiveness Survey
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+            ADS 511 • Nur Qistina (2022988665) • Supervisor: Dr. Mohd. Rizam
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Helper Language Toggle Note -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-purple-300 bg-white hover:bg-uitm-soft text-uitm-purple transition"
+          title="Toggle helper note language"
+        >
+          BM / EN Helper: <span id="langLabel" class="font-bold">EN</span>
+        </button>
+
+        <!-- Copy Google Apps Script -->
+        <button
+          id="copyScriptBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold transition shadow-sm"
+        >
+          Copy Google Apps Script (.gs)
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Form / Responses Tabs -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 flex gap-6 border-t border-purple-100">
+      <button
+        id="tabQuestions"
+        type="button"
+        class="py-2.5 text-sm font-semibold border-b-2 border-uitm-purple text-uitm-purple transition"
+      >
+        Questions (Form)
+      </button>
+      <button
+        id="tabResponses"
+        type="button"
+        class="py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-2"
+      >
+        <span>Responses</span>
+        <span id="responseCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-purple-100 text-uitm-purple font-semibold">
+          200
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast / Status Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm shadow-xl border border-purple-400/40"></div>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-6 space-y-5">
+    <!-- Helper Note Banner -->
+    <div id="helperNote" class="rounded-2xl border border-purple-200 bg-white/85 px-4 py-3 text-xs sm:text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div id="helperText">
+        <strong>Helper Note:</strong> Official questionnaire items follow UiTM Shah Alam English wording. Use the BM/EN toggle for Malay guidance notes. Pre-loaded with 200 simulated DBKL respondent records for testing.
+      </div>
+      <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-purple-100 text-uitm-purple shrink-0 self-start sm:self-auto">
+        Likert 1–5
+      </span>
+    </div>
+
+    <!-- ==================== QUESTIONS TAB ==================== -->
+    <section id="questionsView" class="space-y-5">
+      <!-- Form Header Card -->
+      <div class="glass-card rounded-2xl border border-purple-200/80 shadow-md overflow-hidden">
+        <div class="h-3 bg-gradient-to-r from-uitm-purple via-purple-600 to-uitm-gold"></div>
+        <div class="p-5 sm:p-7 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-uitm-purple">
+            Universiti Teknologi MARA (UiTM) Shah Alam • Faculty of Administrative Science &amp; Policy Studies
+          </p>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            The Effectiveness of Electronic Financial Systems Towards Work Efficiency in the DBKL Core System (DCoS) Among Staff at Dewan Bandaraya Kuala Lumpur
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Researcher: <strong>Nur Qistina Binti Abdul Hamid</strong> (ID: 2022988665) • Supervisor: <strong>Dr. Mohd. Rizam Bin Md. Ladin</strong>. All responses are confidential and used strictly for academic purposes.
+          </p>
+
+          <!-- Progress Bar -->
+          <div class="pt-3">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <span id="sectionIndicator">Section A of E — Demographic Profile</span>
+              <span id="progressPercent">0% completed</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-purple-100 overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-uitm-purple to-purple-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="surveyForm" class="space-y-5" novalidate>
+        <!-- Section A -->
+        <div id="sectionA" class="survey-section glass-card rounded-2xl border border-purple-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="border-b border-purple-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-uitm-purple">Section A</span>
+            <h3 class="text-lg font-bold text-slate-900">Demographic Profile</h3>
+            <p id="secAHelper" class="text-xs sm:text-sm text-slate-500 mt-1">
+              Please provide your background information. All details remain strictly confidential.
+            </p>
+          </div>
+          <div id="sectionAContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Section B -->
+        <div id="sectionB" class="survey-section hidden glass-card rounded-2xl border border-purple-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="border-b border-purple-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-uitm-purple">Section B</span>
+            <h3 class="text-lg font-bold text-slate-900">System Readiness and Accessibility of the DBKL Core System (DCoS)</h3>
+            <p id="secBHelper" class="text-xs sm:text-sm text-slate-500 mt-1">
+              Scale: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+            </p>
+          </div>
+          <div id="sectionBContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Section C -->
+        <div id="sectionC" class="survey-section hidden glass-card rounded-2xl border border-purple-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="border-b border-purple-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-uitm-purple">Section C</span>
+            <h3 class="text-lg font-bold text-slate-900">System Quality of the DBKL Core System (DCoS)</h3>
+            <p id="secCHelper" class="text-xs sm:text-sm text-slate-500 mt-1">
+              Scale: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+            </p>
+          </div>
+          <div id="sectionCContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Section D -->
+        <div id="sectionD" class="survey-section hidden glass-card rounded-2xl border border-purple-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="border-b border-purple-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-uitm-purple">Section D</span>
+            <h3 class="text-lg font-bold text-slate-900">Quality of Workplace Technical Infrastructure Sufficiency</h3>
+            <p id="secDHelper" class="text-xs sm:text-sm text-slate-500 mt-1">
+              Scale: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+            </p>
+          </div>
+          <div id="sectionDContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Section E -->
+        <div id="sectionE" class="survey-section hidden glass-card rounded-2xl border border-purple-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="border-b border-purple-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-uitm-purple">Section E</span>
+            <h3 class="text-lg font-bold text-slate-900">Work Efficiency Among Staff</h3>
+            <p id="secEHelper" class="text-xs sm:text-sm text-slate-500 mt-1">
+              Scale: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+            </p>
+          </div>
+          <div id="sectionEContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <button
+              id="prevBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-purple-300 bg-white text-uitm-purple hover:bg-uitm-soft disabled:opacity-40 transition"
+              disabled
+            >
+              Previous
+            </button>
+            <button
+              id="fillSampleBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition"
+            >
+              Auto-Fill Section
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="nextBtn"
+              type="button"
+              class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-uitm-purple hover:bg-uitm-dark text-white shadow transition"
+            >
+              Next Section
+            </button>
+            <button
+              id="submitBtn"
+              type="submit"
+              class="hidden px-6 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition"
+            >
+              Submit Response
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== RESPONSES TAB ==================== -->
+    <section id="responsesView" class="hidden space-y-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="glass-card rounded-2xl p-4 border border-purple-200/70">
+          <p class="text-xs text-slate-500">Total Responses</p>
+          <p id="kpiTotal" class="text-2xl font-bold text-uitm-purple mt-1">200</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border border-purple-200/70">
+          <p class="text-xs text-slate-500">Avg Readiness (B)</p>
+          <p id="kpiB" class="text-2xl font-bold text-slate-900 mt-1">0.00</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border border-purple-200/70">
+          <p class="text-xs text-slate-500">Avg Quality (C)</p>
+          <p id="kpiC" class="text-2xl font-bold text-slate-900 mt-1">0.00</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border border-purple-200/70">
+          <p class="text-xs text-slate-500">Avg Efficiency (E)</p>
+          <p id="kpiE" class="text-2xl font-bold text-emerald-700 mt-1">0.00</p>
+        </div>
+      </div>
+
+      <!-- Summary Chart Card -->
+      <div class="glass-card rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Construct Mean Scores Summary (Scale 1–5)</h3>
+            <p class="text-xs text-slate-500">Updates dynamically with search, department filter, and new submissions.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="exportCsvBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-uitm-purple hover:bg-uitm-dark text-white transition"
+            >
+              Export CSV
+            </button>
+            <button
+              id="resetDataBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition"
+            >
+              Reset to 200 Seeded
+            </button>
+          </div>
+        </div>
+        <canvas id="summaryChart" class="w-full h-64 rounded-xl bg-slate-50/70 border border-slate-100"></canvas>
+      </div>
+
+      <!-- Filter & Table Card -->
+      <div class="glass-card rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search Respondent ID, profession, or schedule..."
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uitm-purple"
+          />
+          <select
+            id="deptFilter"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-uitm-purple"
+          >
+            <option value="ALL">All Departments</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full text-xs text-left">
+            <thead class="bg-uitm-soft text-uitm-purple font-semibold">
+              <tr>
+                <th class="px-3 py-2.5">ID</th>
+                <th class="px-3 py-2.5">Source</th>
+                <th class="px-3 py-2.5">Gender</th>
+                <th class="px-3 py-2.5">Age</th>
+                <th class="px-3 py-2.5">Department</th>
+                <th class="px-3 py-2.5">Profession</th>
+                <th class="px-3 py-2.5">Sec B</th>
+                <th class="px-3 py-2.5">Sec C</th>
+                <th class="px-3 py-2.5">Sec D</th>
+                <th class="px-3 py-2.5">Sec E</th>
+              </tr>
+            </thead>
+            <tbody id="responsesTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'dbkl_dcos_responses_v1';
+    const SECTIONS = ['sectionA', 'sectionB', 'sectionC', 'sectionD', 'sectionE'];
+    let currentSectionIndex = 0;
+    let helperLang = 'EN';
+
+    const DEMOGRAPHICS = [
+      { id: 'gender', label: '1. Gender', options: ['Female', 'Male'] },
+      { id: 'age', label: '2. Age', options: ['20-29 years old', '30-39 years old', '40-49 years old', 'Above 50 years old'] },
+      { id: 'marital', label: '3. Marital Status', options: ['Married', 'Single Parent', 'Divorce', 'Widowed'] },
+      { id: 'children', label: '4. Number of Children', options: ['1 Child', '2 Child', '3 Child', '4 Child'] },
+      { id: 'youngest', label: '5. Age of Youngest Child', options: ['Below 1 year', '1-2 years', '3-4 years', '5-6 years', '7 years and above'] },
+      {
+        id: 'department',
+        label: '6. Department or Unit',
+        options: [
+          'Finance Department', 'Administrative Department', 'Licensing Department',
+          'Property Department', 'Enforcement Department', 'Health Department', 'Others'
+        ]
+      },
+      {
+        id: 'profession',
+        label: '7. Profession Category',
+        options: [
+          'Staff', 'Finance Officer', 'Officer', 'Information Technology Officer',
+          'Accountant', 'Supervisor', 'Manager'
+        ]
+      },
+      {
+        id: 'schedule',
+        label: '8. Work Schedule',
+        options: ['Normal Office Hours', 'Irregular Working Hours (Waktu Kerja Anjal)', 'Shift Duty (Morning / Evening / Night)']
+      },
+      {
+        id: 'years',
+        label: '9. Years of Service',
+        options: ['Less than 1 year', '1-5 years', '6-10 years', '11-15 years', 'More than 15 years']
+      },
+      {
+        id: 'usage',
+        label: '10. Use of Workplace',
+        options: ['Currently Using', 'Used Before', 'Planning To Use', 'Not Using but Affected by Workplace']
+      }
+    ];
+
+    const LIKERT_ITEMS = {
+      B: [
+        '1. I am ready to use DCoS fully to replace manual methods.',
+        '2. The transition to digital systems does not cause stress to me.',
+        '3. I am committed to following all electronic procedures in DCOS.',
+        '4. I am confident that digital systems are more efficient than physical record methods.',
+        '5. I easily adapt to technological changes in the office.',
+        '6. I actively use digital financial modules in my daily tasks.',
+        '7. I can easily access DCoS whenever needed to perform my daily work tasks.',
+        '8. I have sufficient knowledge and skills to use DCOS effectively.',
+        '9. I am willing to learn new functions or modules introduced in DCOS.',
+        '10. I am confident in using DCoS effectively even when system changes or upgrades are introduced.'
+      ],
+      C: [
+        '1. The DCoS interface is user-friendly and easy to navigate.',
+        '2. DCOS provides a rapid response when processing transactions.',
+        '3. DCOS operates stably without frequent technical disruptions.',
+        '4. Financial information generated by DCoS is always accurate.',
+        '5. Integration between modules in DCOS works very well.',
+        '6. DCoS rarely experiences latency during peak hours.',
+        '7. DCoS maintains consistent system performance during routine financial operations.',
+        '8. DCOS provides reliable security features to protect financial records.',
+        '9. Financial reports and records in DCoS can be retrieved quickly when needed.',
+        '10. Overall, DCoS demonstrates high technical quality in supporting financial operations.'
+      ],
+      D: [
+        '1. The computer provided is suitable for running DCoS applications.',
+        '2. The internet connection in the office is always stable and fast.',
+        '3. The number of computer terminals in my department is sufficient for all staff.',
+        '4. Support hardware such as printers and scanners are always in good condition.',
+        '5. Existing workplace infrastructure supports system access without interruptions.',
+        '6. DCoS access is reliable at my workplace.',
+        '7. Network connectivity supports smooth DCOS operations.',
+        '8. The workplace network supports efficient financial transactions.',
+        '9. The technical infrastructure ensures consistent access to DCOS financial services.',
+        '10. Overall, the quality of the workplace technical infrastructure effectively supports my daily work using DCOS.'
+      ],
+      E: [
+        '1. Using DCoS allows me to complete tasks in a shorter time.',
+        '2. I can reduce data entry errors through DCoS.',
+        '3. DCOS helps me complete my financial tasks more efficiently.',
+        '4. DCOS increases the number of transactions I can process in a day.',
+        '5. DCOS helps me reduce my reliance on manual processes.',
+        '6. I can achieve annual work performance targets more easily with DCOS.',
+        '7. DCOS improves my accuracy in handling financial records and transactions.',
+        '8. I am able to manage higher workloads more effectively with the support of DCOS.',
+        '9. Overall, the quality of my work output has increased with the use of DCOS.',
+        '10. DCoS reduces delays in completing routine financial workflows.'
+      ]
+    };
+
+    const GOOGLE_APPS_SCRIPT = `function createDCoSQuestionnaireForm() {
+  var form = FormApp.create(
+    'THE EFFECTIVENESS OF ELECTRONIC FINANCIAL SYSTEMS TOWARDS WORK EFFICIENCY IN THE DBKL CORE SYSTEM (DCOS)'
+  );
+  form.setDescription(
+    'Faculty of Administrative Science & Policy Studies, UiTM Shah Alam\\n' +
+    'Researcher: Nur Qistina Binti Abdul Hamid (2022988665)\\n' +
+    'Supervisor: Dr. Mohd. Rizam Bin Md. Ladin'
+  );
+  form.setCollectEmail(false);
+
+  form.addPageBreakItem().setTitle('SECTION A: DEMOGRAPHIC PROFILE');
+  form.addMultipleChoiceItem().setTitle('1. Gender').setChoiceValues(['Female', 'Male']).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('2. Age').setChoiceValues(['20-29 years old', '30-39 years old', '40-49 years old', 'Above 50 years old']).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('6. Department or Unit').setChoiceValues(['Finance Department', 'Administrative Department', 'Licensing Department', 'Property Department', 'Enforcement Department', 'Health Department', 'Others']).setRequired(true);
+
+  function addGrid(title, items) {
+    form.addPageBreakItem().setTitle(title);
+    form.addGridItem().setTitle(title + ' (1=Strongly Disagree to 5=Strongly Agree)').setRows(items).setColumns(['1', '2', '3', '4', '5']);
+  }
+
+  addGrid('SECTION B: SYSTEM READINESS AND ACCESSIBILITY', ${JSON.stringify(LIKERT_ITEMS.B)});
+  addGrid('SECTION C: SYSTEM QUALITY OF DCOS', ${JSON.stringify(LIKERT_ITEMS.C)});
+  addGrid('SECTION D: WORKPLACE TECHNICAL INFRASTRUCTURE', ${JSON.stringify(LIKERT_ITEMS.D)});
+  addGrid('SECTION E: WORK EFFICIENCY AMONG STAFF', ${JSON.stringify(LIKERT_ITEMS.E)});
+
+  Logger.log('Edit URL: ' + form.getEditUrl());
+  Logger.log('Published URL: ' + form.getPublishedUrl());
+}`;
+
+    // Deterministic PRNG for 200 seeded DBKL respondents
+    function mulberry32(seed) {
+      return function () {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pickWeighted(rng, options, weights) {
+      const total = weights.reduce((a, b) => a + b, 0);
+      let r = rng() * total;
+      for (let i = 0; i < options.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return options[i];
+      }
+      return options[options.length - 1];
+    }
+
+    function generateSeededResponses(count = 200) {
+      const rng = mulberry32(20261224);
+      const rows = [];
+      const deptWeights = [0.28, 0.18, 0.14, 0.12, 0.12, 0.08, 0.08];
+
+      for (let i = 1; i <= count; i++) {
+        const baseShift = (rng() - 0.5) * 1.4;
+        const makeSection = (meanBias) => {
+          const arr = [];
+          for (let k = 0; k < 10; k++) {
+            const raw = meanBias + baseShift + (rng() - 0.5) * 1.2;
+            arr.push(Math.max(1, Math.min(5, Math.round(raw))));
+          }
+          return arr;
+        };
+
+        rows.push({
+          id: 'R' + String(i).padStart(3, '0'),
+          source: 'Seeded',
+          gender: pickWeighted(rng, DEMOGRAPHICS[0].options, [0.58, 0.42]),
+          age: pickWeighted(rng, DEMOGRAPHICS[1].options, [0.22, 0.38, 0.27, 0.13]),
+          marital: pickWeighted(rng, DEMOGRAPHICS[2].options, [0.76, 0.11, 0.07, 0.06]),
+          children: pickWeighted(rng, DEMOGRAPHICS[3].options, [0.34, 0.36, 0.20, 0.10]),
+          youngest: pickWeighted(rng, DEMOGRAPHICS[4].options, [0.14, 0.24, 0.23, 0.18, 0.21]),
+          department: pickWeighted(rng, DEMOGRAPHICS[5].options, deptWeights),
+          profession: pickWeighted(rng, DEMOGRAPHICS[6].options, [0.32, 0.22, 0.18, 0.08, 0.08, 0.07, 0.05]),
+          schedule: pickWeighted(rng, DEMOGRAPHICS[7].options, [0.74, 0.18, 0.08]),
+          years: pickWeighted(rng, DEMOGRAPHICS[8].options, [0.06, 0.25, 0.28, 0.21, 0.20]),
+          usage: pickWeighted(rng, DEMOGRAPHICS[9].options, [0.78, 0.11, 0.06, 0.05]),
+          B: makeSection(3.9),
+          C: makeSection(3.7),
+          D: makeSection(3.6),
+          E: makeSection(4.0)
+        });
+      }
+      return rows;
+    }
+
+    function loadResponses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seeded = generateSeededResponses(200);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+          return seeded;
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : generateSeededResponses(200);
+      } catch (e) {
+        return generateSeededResponses(200);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function renderFormFields() {
+      const secAContainer = document.getElementById('sectionAContainer');
+      secAContainer.innerHTML = DEMOGRAPHICS.map((d) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-white/80">
+          <label class="block text-sm font-semibold text-slate-800 mb-2">
+            ${d.label} <span class="text-rose-500">*</span>
+          </label>
+          <select name="${d.id}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-uitm-purple">
+            <option value="">Select option...</option>
+            ${d.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      ['B', 'C', 'D', 'E'].forEach((sec) => {
+        const container = document.getElementById(`section${sec}Container`);
+        container.innerHTML = LIKERT_ITEMS[sec].map((text, idx) => {
+          const fieldName = `${sec}${idx + 1}`;
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-white/85 space-y-2.5">
+              <p class="text-sm font-medium text-slate-800">
+                ${text} <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-5 gap-2">
+                ${[1, 2, 3, 4, 5].map((val) => `
+                  <label class="likert-pill cursor-pointer">
+                    <input type="radio" name="${fieldName}" value="${val}" class="sr-only" required />
+                    <span class="flex flex-col items-center justify-center py-2 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-uitm-purple transition">
+                      ${val}
+                    </span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      });
+
+      document.getElementById('surveyForm').addEventListener('change', updateProgress);
+    }
+
+    function getCompletionStats() {
+      const form = document.getElementById('surveyForm');
+      const totalFields = DEMOGRAPHICS.length + 40;
+      let filled = 0;
+
+      DEMOGRAPHICS.forEach((d) => {
+        if (form.elements[d.id]?.value) filled++;
+      });
+      ['B', 'C', 'D', 'E'].forEach((sec) => {
+        for (let i = 1; i <= 10; i++) {
+          const nodes = form.elements[`${sec}${i}`];
+          if (nodes && Array.from(nodes).some((n) => n.checked)) filled++;
+        }
+      });
+      return { filled, totalFields, pct: Math.round((filled / totalFields) * 100) };
+    }
+
+    function updateProgress() {
+      const { pct } = getCompletionStats();
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressPercent').textContent = `${pct}% completed`;
+
+      const titles = [
+        'Section A of E — Demographic Profile',
+        'Section B of E — Readiness & Accessibility',
+        'Section C of E — System Quality',
+        'Section D of E — Technical Infrastructure',
+        'Section E of E — Work Efficiency'
+      ];
+      document.getElementById('sectionIndicator').textContent = titles[currentSectionIndex];
+
+      document.getElementById('prevBtn').disabled = currentSectionIndex === 0;
+      const isLast = currentSectionIndex === SECTIONS.length - 1;
+      document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+      document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+    }
+
+    function showSection(index) {
+      currentSectionIndex = Math.max(0, Math.min(SECTIONS.length - 1, index));
+      SECTIONS.forEach((id, i) => {
+        document.getElementById(id).classList.toggle('hidden', i !== currentSectionIndex);
+      });
+      updateProgress();
+      window.scrollTo({ top: 90, behavior: 'smooth' });
+    }
+
+    function validateCurrentSection() {
+      const form = document.getElementById('surveyForm');
+      if (currentSectionIndex === 0) {
+        for (const d of DEMOGRAPHICS) {
+          if (!form.elements[d.id].value) {
+            showToast(`Please complete ${d.label} before continuing.`);
+            return false;
+          }
+        }
+        return true;
+      }
+      const sec = ['B', 'C', 'D', 'E'][currentSectionIndex - 1];
+      for (let i = 1; i <= 10; i++) {
+        const nodes = Array.from(form.elements[`${sec}${i}`] || []);
+        if (!nodes.some((n) => n.checked)) {
+          showToast(`Please answer Section ${sec} item #${i}.`);
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function autoFillCurrentSection() {
+      const form = document.getElementById('surveyForm');
+      if (currentSectionIndex === 0) {
+        DEMOGRAPHICS.forEach((d) => {
+          const el = form.elements[d.id];
+          if (!el.value) el.value = d.options[Math.floor(Math.random() * d.options.length)];
+        });
+      } else {
+        const sec = ['B', 'C', 'D', 'E'][currentSectionIndex - 1];
+        for (let i = 1; i <= 10; i++) {
+          const val = String(Math.floor(Math.random() * 2) + 4); // 4 or 5
+          const radio = form.querySelector(`input[name="${sec}${i}"][value="${val}"]`);
+          if (radio) radio.checked = true;
+        }
+      }
+      updateProgress();
+      showToast('Current section auto-filled with sample values.');
+    }
+
+    function mean(arr) {
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function populateDeptFilter(allRows) {
+      const select = document.getElementById('deptFilter');
+      const current = select.value;
+      const depts = [...new Set(allRows.map((r) => r.department))];
+      select.innerHTML = '<option value="ALL">All Departments</option>' +
+        depts.map((d) => `<option value="${d}">${d}</option>`).join('');
+      if (depts.includes(current)) select.value = current;
+    }
+
+    function drawSummaryChart(means) {
+      const canvas = document.getElementById('summaryChart');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, rect.width * dpr);
+      canvas.height = Math.max(200, rect.height * dpr);
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const labels = ['Readiness (B)', 'Quality (C)', 'Infra (D)', 'Efficiency (E)'];
+      const colors = ['#5A2D82', '#7E3AF2', '#D97706', '#059669'];
+      const padL = 44, padR = 20, padT = 26, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.fillStyle = '#64748B';
+      ctx.font = '11px Inter, sans-serif';
+      for (let v = 1; v <= 5; v++) {
+        const y = padT + plotH - ((v - 1) / 4) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(String(v), 14, y + 4);
+      }
+
+      const barGap = plotW / labels.length;
+      const barW = Math.min(72, barGap * 0.52);
+
+      means.forEach((val, idx) => {
+        const ratio = Math.max(0, (val - 1) / 4);
+        const barH = ratio * plotH;
+        const x = padL + idx * barGap + (barGap - barW) / 2;
+        const y = padT + plotH - barH;
+
+        ctx.fillStyle = colors[idx];
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, barH, [8, 8, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(val.toFixed(2), x + barW / 2, y - 7);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillText(labels[idx], x + barW / 2, h - 16);
+      });
+      ctx.textAlign = 'start';
+    }
+
+    function renderResponsesTab() {
+      const allRows = loadResponses();
+      populateDeptFilter(allRows);
+
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const dept = document.getElementById('deptFilter').value;
+
+      const filtered = allRows.filter((r) => {
+        const deptOk = dept === 'ALL' || r.department === dept;
+        const qOk = !q ||
+          r.id.toLowerCase().includes(q) ||
+          r.profession.toLowerCase().includes(q) ||
+          r.schedule.toLowerCase().includes(q) ||
+          r.source.toLowerCase().includes(q);
+        return deptOk && qOk;
+      });
+
+      const avgB = filtered.length ? mean(filtered.map((r) => mean(r.B))) : 0;
+      const avgC = filtered.length ? mean(filtered.map((r) => mean(r.C))) : 0;
+      const avgD = filtered.length ? mean(filtered.map((r) => mean(r.D))) : 0;
+      const avgE = filtered.length ? mean(filtered.map((r) => mean(r.E))) : 0;
+
+      document.getElementById('responseCountBadge').textContent = String(allRows.length);
+      document.getElementById('kpiTotal').textContent = String(filtered.length);
+      document.getElementById('kpiB').textContent = avgB.toFixed(2);
+      document.getElementById('kpiC').textContent = avgC.toFixed(2);
+      document.getElementById('kpiE').textContent = avgE.toFixed(2);
+
+      drawSummaryChart([avgB, avgC, avgD, avgE]);
+
+      const tbody = document.getElementById('responsesTableBody');
+      tbody.innerHTML = filtered.slice(0, 250).map((r) => `
+        <tr class="hover:bg-purple-50/50">
+          <td class="px-3 py-2 font-semibold text-slate-900">${r.id}</td>
+          <td class="px-3 py-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${r.source === 'Live' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+              ${r.source}
+            </span>
+          </td>
+          <td class="px-3 py-2">${r.gender}</td>
+          <td class="px-3 py-2">${r.age}</td>
+          <td class="px-3 py-2">${r.department}</td>
+          <td class="px-3 py-2">${r.profession}</td>
+          <td class="px-3 py-2 font-medium">${mean(r.B).toFixed(2)}</td>
+          <td class="px-3 py-2 font-medium">${mean(r.C).toFixed(2)}</td>
+          <td class="px-3 py-2 font-medium">${mean(r.D).toFixed(2)}</td>
+          <td class="px-3 py-2 font-semibold text-emerald-700">${mean(r.E).toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCsv() {
+      const rows = loadResponses();
+      const headers = [
+        'Respondent_ID', 'Source', 'Gender', 'Age', 'Marital_Status', 'Children',
+        'Youngest_Child', 'Department', 'Profession', 'Work_Schedule', 'Years_Service', 'Workplace_Use',
+        ...Array.from({ length: 10 }, (_, i) => `B${i + 1}`),
+        ...Array.from({ length: 10 }, (_, i) => `C${i + 1}`),
+        ...Array.from({ length: 10 }, (_, i) => `D${i + 1}`),
+        ...Array.from({ length: 10 }, (_, i) => `E${i + 1}`)
+      ];
+      const csvLines = [
+        headers.join(','),
+        ...rows.map((r) => [
+          r.id, r.source, r.gender, r.age, r.marital, r.children, r.youngest,
+          r.department, r.profession, r.schedule, r.years, r.usage,
+          ...r.B, ...r.C, ...r.D, ...r.E
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      ];
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `DBKL_DCoS_Responses_${rows.length}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${rows.length} responses to CSV.`);
+    }
+
+    // Event Wiring
+    document.getElementById('tabQuestions').addEventListener('click', () => {
+      document.getElementById('questionsView').classList.remove('hidden');
+      document.getElementById('responsesView').classList.add('hidden');
+      document.getElementById('tabQuestions').className = 'py-2.5 text-sm font-semibold border-b-2 border-uitm-purple text-uitm-purple transition';
+      document.getElementById('tabResponses').className = 'py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-2';
+    });
+
+    document.getElementById('tabResponses').addEventListener('click', () => {
+      document.getElementById('responsesView').classList.remove('hidden');
+      document.getElementById('questionsView').classList.add('hidden');
+      document.getElementById('tabResponses').className = 'py-2.5 text-sm font-semibold border-b-2 border-uitm-purple text-uitm-purple transition flex items-center gap-2';
+      document.getElementById('tabQuestions').className = 'py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+      renderResponsesTab();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (validateCurrentSection()) showSection(currentSectionIndex + 1);
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => showSection(currentSectionIndex - 1));
+    document.getElementById('fillSampleBtn').addEventListener('click', autoFillCurrentSection);
+
+    document.getElementById('surveyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateCurrentSection()) return;
+
+      const form = e.target;
+      const existing = loadResponses();
+      const readSec = (sec) => Array.from({ length: 10 }, (_, i) => Number(form.elements[`${sec}${i + 1}`].value));
+
+      const record = {
+        id: 'R' + String(existing.length + 1).padStart(3, '0'),
+        source: 'Live',
+        gender: form.elements.gender.value,
+        age: form.elements.age.value,
+        marital: form.elements.marital.value,
+        children: form.elements.children.value,
+        youngest: form.elements.youngest.value,
+        department: form.elements.department.value,
+        profession: form.elements.profession.value,
+        schedule: form.elements.schedule.value,
+        years: form.elements.years.value,
+        usage: form.elements.usage.value,
+        B: readSec('B'),
+        C: readSec('C'),
+        D: readSec('D'),
+        E: readSec('E')
+      };
+
+      existing.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      form.reset();
+      showSection(0);
+      showToast(`Response ${record.id} saved! Total responses: ${existing.length}.`);
+      document.getElementById('tabResponses').click();
+    });
+
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = GOOGLE_APPS_SCRIPT;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Google Apps Script (.gs) copied to clipboard!');
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      helperLang = helperLang === 'EN' ? 'BM' : 'EN';
+      document.getElementById('langLabel').textContent = helperLang;
+      const isBM = helperLang === 'BM';
+      document.getElementById('helperText').innerHTML = isBM
+        ? '<strong>Nota Bantuan:</strong> Item soal selidik rasmi mengekalkan teks Bahasa Inggeris UiTM. Panduan ini membantu anda menjawab; 200 rekod simulasi DBKL telah dimuatkan.'
+        : '<strong>Helper Note:</strong> Official questionnaire items follow UiTM Shah Alam English wording. Use the BM/EN toggle for Malay guidance notes. Pre-loaded with 200 simulated DBKL respondent records for testing.';
+      document.getElementById('secAHelper').textContent = isBM
+        ? 'Sila lengkapkan maklumat latar belakang anda. Semua data adalah sulit.'
+        : 'Please provide your background information. All details remain strictly confidential.';
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderResponsesTab);
+    document.getElementById('deptFilter').addEventListener('change', renderResponsesTab);
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      const seeded = generateSeededResponses(200);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+      renderResponsesTab();
+      showToast('Reset to 200 seeded DBKL respondent records.');
+    });
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('responsesView').classList.contains('hidden')) {
+        renderResponsesTab();
+      }
+    });
+
+    // Init
+    loadResponses();
+    renderFormFields();
+    updateProgress();
+  </script>
+</body>
+</html>
