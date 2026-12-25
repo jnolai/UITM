@@ -131,6 +131,24 @@
 
     .summary-area { display: none; }
     .summary-note { font-size: 0.82rem; color: #64748b; background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+
+    .gender-banner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .gender-box {
+      background: #f4f7fb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .gender-box .g-label { font-size: 0.72rem; color: #6b7d94; font-weight: 600; }
+    .gender-box .g-val { font-size: 1.15rem; font-weight: 800; color: #3c5a79; margin-top: 2px; }
+    .gender-box .g-sub { font-size: 0.7rem; color: #8c96a6; }
+
     .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .cat-card { border: 1px solid var(--border); background: #fbfcfe; border-radius: 16px; padding: 14px; }
     .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -178,6 +196,7 @@
     .footer-detail-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: #475569; margin-bottom: 6px; }
     .footer-detail-row strong { color: #2b3544; }
 
+    @media (max-width: 460px) { .gender-banner { grid-template-columns: 1fr; } }
     @media (min-width: 640px) {
       :root { --frame-max: 680px; }
       body { align-items: center; padding: 24px; }
@@ -248,6 +267,7 @@
           <div class="summary-note" id="summaryNote">
             Memaparkan pilihan/skor tertinggi mengikut kategori berdasarkan data Google Sheet atau jawapan semasa sesi ini.
           </div>
+          <div class="gender-banner" id="genderBanner"></div>
           <div class="summary-grid" id="summaryGrid"></div>
         </div>
 
@@ -310,7 +330,6 @@
     ];
 
     const questions = [
-      // SECTION A (Cols C - L)
       { key: "A1_Gender", sec: 0, secLabel: "Section A · Demographic Profile", text: "A1. Gender", options: ["Male", "Female"] },
       { key: "A2_Age", sec: 0, secLabel: "Section A · Demographic Profile", text: "A2. Age", options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"] },
       { key: "A3_Marital_Status", sec: 0, secLabel: "Section A · Demographic Profile", text: "A3. Marital Status", options: ["Single", "Married", "Divorce", "Single Parent", "Widowed"] },
@@ -321,8 +340,6 @@
       { key: "A8_Work_Schedule", sec: 0, secLabel: "Section A · Demographic Profile", text: "A8. Work Schedule?", options: ["Normal Office Hours", "Shift Duty (Morning / Evening / Night)", "Irregular Working Hours (Waktu Kerja Anjal)"] },
       { key: "A9_Years_of_Service", sec: 0, secLabel: "Section A · Demographic Profile", text: "A9. Years of Service?", options: ["Less than 1 year", "1-5 years", "6-10 years", "11-15 years", "More than 15 years"] },
       { key: "A10_Use_of_Workplace", sec: 0, secLabel: "Section A · Demographic Profile", text: "A10. Use of workplace?", options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by Workplace"] },
-
-      // SECTION B (Cols M - V)
       { key: "B1_Replace_Manual", sec: 1, secLabel: "Section B · System Readiness", text: "B1. I am ready to use DCoS fully to replace manual methods.", options: likertOptions },
       { key: "B2_No_Transition_Stress", sec: 1, secLabel: "Section B · System Readiness", text: "B2. The transition to digital systems does not cause stress to me.", options: likertOptions },
       { key: "B3_Committed_Procedures", sec: 1, secLabel: "Section B · System Readiness", text: "B3. I am committed to following all electronic procedures in DCoS.", options: likertOptions },
@@ -333,8 +350,6 @@
       { key: "B8_Sufficient_Skills", sec: 1, secLabel: "Section B · System Readiness", text: "B8. I have sufficient knowledge and skills to use DCoS effectively.", options: likertOptions },
       { key: "B9_Willing_Learn_New", sec: 1, secLabel: "Section B · System Readiness", text: "B9. I am willing to learn new functions or modules introduced in DCoS.", options: likertOptions },
       { key: "B10_Confident_Upgrades", sec: 1, secLabel: "Section B · System Readiness", text: "B10. I am confident in using DCoS effectively even when system changes or upgrades are introduced.", options: likertOptions },
-
-      // SECTION C (Cols W - AF)
       { key: "C1_User_Friendly_UI", sec: 2, secLabel: "Section C · System Quality", text: "C1. The DCoS interface is user-friendly and easy to navigate.", options: likertOptions },
       { key: "C2_Rapid_Response", sec: 2, secLabel: "Section C · System Quality", text: "C2. DCoS provides a rapid response when processing transactions.", options: likertOptions },
       { key: "C3_Stable_Operation", sec: 2, secLabel: "Section C · System Quality", text: "C3. DCoS operates stably without frequent technical disruptions.", options: likertOptions },
@@ -345,8 +360,6 @@
       { key: "C8_Reliable_Security", sec: 2, secLabel: "Section C · System Quality", text: "C8. DCoS provides reliable security features to protect financial records.", options: likertOptions },
       { key: "C9_Quick_Retrieval", sec: 2, secLabel: "Section C · System Quality", text: "C9. Financial reports and records in DCoS can be retrieved quickly when needed.", options: likertOptions },
       { key: "C10_High_Tech_Quality", sec: 2, secLabel: "Section C · System Quality", text: "C10. Overall, DCoS demonstrates high technical quality in supporting financial operations.", options: likertOptions },
-
-      // SECTION D (Cols AG - AP)
       { key: "D1_Suitable_PC", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D1. The computer provided is suitable for running DCoS applications.", options: likertOptions },
       { key: "D2_Stable_Internet", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D2. The internet connection in the office is always stable and fast.", options: likertOptions },
       { key: "D3_Sufficient_Terminals", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D3. The number of computer terminals in my department is sufficient for all staff.", options: likertOptions },
@@ -357,8 +370,6 @@
       { key: "D8_Efficient_Transactions", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D8. The workplace network supports efficient financial transactions.", options: likertOptions },
       { key: "D9_Consistent_Services", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D9. The technical infrastructure ensures consistent access to DCoS financial services.", options: likertOptions },
       { key: "D10_Overall_Infra_Support", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D10. Overall, the quality of the workplace technical infrastructure effectively supports my daily work using DCoS.", options: likertOptions },
-
-      // SECTION E (Cols AQ - AZ)
       { key: "E1_Shorter_Time", sec: 4, secLabel: "Section E · Work Efficiency", text: "E1. Using DCoS allows me to complete tasks in a shorter time.", options: likertOptions },
       { key: "E2_Reduce_Errors", sec: 4, secLabel: "Section E · Work Efficiency", text: "E2. I can reduce data entry errors through DCoS.", options: likertOptions },
       { key: "E3_Complete_Efficiently", sec: 4, secLabel: "Section E · Work Efficiency", text: "E3. DCoS helps me complete my financial tasks more efficiently.", options: likertOptions },
@@ -383,6 +394,7 @@
     let currentIndex = 0;
     let isSummaryTab = false;
     let remoteSummary = null;
+    let remoteGender = null;
 
     function setActiveTab(secValue) {
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -467,6 +479,32 @@
       });
     }
 
+    function renderGenderBanner() {
+      const banner = document.getElementById("genderBanner");
+      const total = remoteGender?.total ?? (Number(document.getElementById("rowsStat").textContent.replace(/\D/g, "")) || 0);
+      const male = remoteGender?.male ?? 0;
+      const female = remoteGender?.female ?? 0;
+      const pct = (n) => total ? `${((n / total) * 100).toFixed(1)}%` : "0%";
+
+      banner.innerHTML = `
+        <div class="gender-box">
+          <div class="g-label">Keseluruhan Responden</div>
+          <div class="g-val">${total}</div>
+          <div class="g-sub">Jumlah survey</div>
+        </div>
+        <div class="gender-box">
+          <div class="g-label">Male (Lelaki)</div>
+          <div class="g-val">${male}</div>
+          <div class="g-sub">${pct(male)}</div>
+        </div>
+        <div class="gender-box">
+          <div class="g-label">Female (Perempuan)</div>
+          <div class="g-val">${female}</div>
+          <div class="g-sub">${pct(female)}</div>
+        </div>
+      `;
+    }
+
     function renderSummaryTab() {
       isSummaryTab = true;
       setActiveTab("summary");
@@ -475,6 +513,8 @@
       document.getElementById("bottomBar").style.display = "none";
       document.getElementById("summaryArea").style.display = "block";
       document.getElementById("secTitle").textContent = "Tab Top · Ringkasan Tertinggi Mengikut Kategori";
+
+      renderGenderBanner();
 
       const grid = document.getElementById("summaryGrid");
       const note = document.getElementById("summaryNote");
@@ -572,6 +612,9 @@
       text.textContent = "Web App aktif";
       if (json.totalRows != null) {
         document.getElementById("rowsStat").textContent = `${json.totalRows} rekod`;
+      }
+      if (json.genderSummary) {
+        remoteGender = json.genderSummary;
       }
       if (Array.isArray(json.categories)) {
         remoteSummary = {
