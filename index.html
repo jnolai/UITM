@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Borang Soal Selidik Interaktif | Kajian Sistem Digital (UiTM)</title>
+  <title>Q&amp;A Survey | Kajian Sistem Digital</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      --card: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --success: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --bg: #e7eef7;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --accent: #5e84ac;
+      --accent-dark: #496b8f;
+      --text: #1f2937;
+      --muted: #8c96a6;
+      --border: #dce4ef;
+      --heart: #e05a6a;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
     }
 
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
     body {
       margin: 0;
@@ -27,514 +29,573 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 24px 12px;
+      padding: 0 0 36px;
     }
 
-    .container {
+    .phone-frame {
       width: 100%;
-      max-width: 780px;
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      max-width: 440px;
+      padding: 16px 16px 28px;
     }
 
+    /* Top Bar ala lampiran */
     .top-bar {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      padding: 6px 4px 14px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 1.25rem;
+    }
+    .top-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #4f739a;
+      letter-spacing: 0.2px;
+    }
+
+    /* Segmented Tabs ala lampiran */
+    .tabs-wrap {
+      background: #dce5f1;
+      border-radius: 999px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #6b7d94;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #4a6d92;
+      box-shadow: 0 6px 16px rgba(71, 102, 138, 0.16);
+    }
+
+    /* Stacked Card Effect */
+    .stack-wrap { position: relative; }
+    .stack-shadow-1, .stack-shadow-2 {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.52);
+      pointer-events: none;
+    }
+    .stack-shadow-1 {
+      width: 92%;
+      height: 24px;
+      bottom: -10px;
+      z-index: 0;
+    }
+    .stack-shadow-2 {
+      width: 84%;
+      height: 20px;
+      bottom: -20px;
+      background: rgba(255, 255, 255, 0.28);
+      z-index: -1;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 36px rgba(68, 97, 132, 0.12);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .author {
+      display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
     }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eef2f7;
+      color: #9aa7b8;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .author-name { font-size: 0.88rem; font-weight: 700; color: #5b7fa6; }
+    .author-meta { font-size: 0.74rem; color: var(--muted); }
 
-    h1 { margin: 0; font-size: 1.45rem; }
-    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .head-actions { display: flex; align-items: center; gap: 10px; }
+    .action-icon {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.05rem;
+      color: #6b84a3;
+      padding: 4px;
+    }
+    .action-icon.liked { color: var(--heart); }
 
-    .api-badge {
-      display: inline-flex;
-      align-items: center;
+    .q-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      margin-bottom: 14px;
     }
-    .dot {
+    .q-title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.42;
+      font-weight: 600;
+      color: #2b3544;
+    }
+    .q-counter {
+      font-size: 0.76rem;
+      color: #6b84a3;
+      background: var(--surface-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* Option Pills ala lampiran */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+    .option-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .radio-ring {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #9aa8ba;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .radio-ring::after {
+      content: "";
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--warn);
+      background: #ffffff;
+      transform: scale(0);
+      transition: transform 0.18s ease;
     }
-    .dot.ok { background: var(--success); }
-    .dot.err { background: var(--danger); }
+    .option-item.selected {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(94, 132, 172, 0.28);
+    }
+    .option-item.selected .radio-ring {
+      border-color: #ffffff;
+    }
+    .option-item.selected .radio-ring::after {
+      transform: scale(1);
+    }
 
-    .progress-wrap {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      height: 8px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, #3b82f6, #10b981);
-      transition: width 0.35s ease;
-    }
-    .step-indicator {
+    /* Tags & Stats ala lampiran */
+    .tags {
       display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: #9aa7b8;
+    }
+    .stats-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: #5b6878;
+      font-weight: 600;
     }
 
-    .step { display: none; animation: fadeIn 0.3s ease; }
-    .step.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    h2 { font-size: 1.15rem; margin: 0 0 16px; color: #93c5fd; }
-
-    .field { margin-bottom: 15px; }
-    label.q-label { display: block; font-size: 0.92rem; margin-bottom: 6px; font-weight: 500; }
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.78);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .likert-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .likert-q { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.4; }
-    .likert-scale {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    /* Bottom Nav / Send Bar ala lampiran */
+    .bottom-bar {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
-    .likert-btn { position: relative; cursor: pointer; }
-    .likert-btn input { position: absolute; opacity: 0; pointer-events: none; }
-    .likert-btn span {
-      display: block;
-      text-align: center;
-      padding: 8px 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.55);
-      font-size: 0.85rem;
-      transition: all 0.2s;
-    }
-    .likert-btn input:checked + span {
-      background: var(--primary);
-      border-color: #60a5fa;
-      color: #fff;
-      font-weight: 600;
-      transform: scale(1.03);
-    }
-
-    .scale-legend {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .nav-btns {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 24px;
-    }
-    button {
-      padding: 11px 22px;
-      border-radius: 10px;
+    .nav-btn {
       border: none;
-      font-size: 0.95rem;
-      font-weight: 600;
+      background: #ffffff;
+      color: #4f739a;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 12px;
+      border-radius: 11px;
       cursor: pointer;
-      transition: 0.2s;
+      box-shadow: 0 3px 10px rgba(71, 102, 138, 0.08);
     }
-    .btn-prev { background: rgba(255, 255, 255, 0.12); color: var(--text); }
-    .btn-next { background: var(--primary); color: #fff; margin-left: auto; }
-    .btn-submit { background: var(--success); color: #fff; margin-left: auto; }
-    button:hover { opacity: 0.92; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .nav-info {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b7d94;
+      font-weight: 600;
+    }
+    .submit-btn {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--accent-dark); }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .status-box {
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      margin-right: 4px;
+    }
+    .status-dot.ok { background: var(--ok); }
+    .status-dot.err { background: var(--err); }
+
+    .done-box {
       display: none;
       text-align: center;
-      padding: 32px 16px;
+      padding: 20px 8px;
     }
-    .status-box h2 { color: #34d399; font-size: 1.4rem; }
+    .done-box h3 { margin: 0 0 8px; color: #4a6d92; }
+    .done-box p { margin: 0 0 16px; font-size: 0.88rem; color: #64748b; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="phone-frame">
     <div class="top-bar">
-      <h1>Borang Soal Selidik Interaktif</h1>
-      <div class="api-badge" id="apiBadge">
-        <span class="dot" id="apiDot"></span>
-        <span id="apiText">Menyemak Web App...</span>
-      </div>
-    </div>
-    <p class="subtitle">Data dihantar ke Google Sheet <strong>UITM</strong> (tab <code>Data_Responden</code>, A–BD).</p>
-
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-    <div class="step-indicator">
-      <span id="sectionLabel">Bahagian A: Demografi</span>
-      <span id="stepText">Langkah 1 / 5</span>
+      <button type="button" class="icon-btn" title="Menu" onclick="jumpToFirstUnanswered()">☰</button>
+      <div class="top-title">Q&amp;A Survey</div>
+      <button type="button" class="icon-btn" title="Status Web App" onclick="checkApiHealth()">🔔</button>
     </div>
 
-    <form id="surveyForm">
-      <!-- BAHAGIAN A -->
-      <div class="step active" data-title="Bahagian A: Demografi">
-        <h2>Bahagian A: Profil Demografi Responden</h2>
+    <div class="tabs-wrap" id="sectionTabs">
+      <button type="button" class="tab-btn active" data-sec="0">A</button>
+      <button type="button" class="tab-btn" data-sec="1">B</button>
+      <button type="button" class="tab-btn" data-sec="2">C</button>
+      <button type="button" class="tab-btn" data-sec="3">D</button>
+      <button type="button" class="tab-btn" data-sec="4">E</button>
+    </div>
 
-        <div class="field">
-          <label class="q-label">A1. Jantina / Gender</label>
-          <select name="A1_Gender" required>
-            <option value="">-- Pilih --</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-          </select>
+    <div class="stack-wrap">
+      <div class="card" id="surveyCard">
+        <div class="card-head">
+          <div class="author">
+            <div class="avatar">Ui</div>
+            <div>
+              <div class="author-name" id="secTitle">Bahagian A · Demografi</div>
+              <div class="author-meta">
+                <span class="status-dot" id="apiDot"></span>
+                <span id="apiText">Menyemak Web App...</span>
+              </div>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="action-icon liked" id="likeBtn" title="Tanda">♥</button>
+            <button type="button" class="action-icon" id="copyBtn" title="Salin pautan" onclick="copyLink()">➤</button>
+          </div>
         </div>
 
-        <div class="field">
-          <label class="q-label">A2. Umur / Age</label>
-          <select name="A2_Age" required>
-            <option value="">-- Pilih --</option>
-            <option value="20-29 years old">20-29 years old</option>
-            <option value="30-39 years old">30-39 years old</option>
-            <option value="40-49 years old">40-49 years old</option>
-            <option value="Above 50 years old">Above 50 years old</option>
-          </select>
+        <div id="questionArea">
+          <div class="q-header-row">
+            <h2 class="q-title" id="qText">Memuatkan soalan...</h2>
+            <span class="q-counter" id="qCounter">1 / 50</span>
+          </div>
+          <div class="options-list" id="optionsList"></div>
         </div>
 
-        <div class="field">
-          <label class="q-label">A3. Status Perkahwinan / Marital Status</label>
-          <select name="A3_Marital_Status" required>
-            <option value="">-- Pilih --</option>
-            <option value="Single">Single</option>
-            <option value="Married">Married</option>
-            <option value="Single Parent">Single Parent</option>
-            <option value="Widowed">Widowed</option>
-          </select>
+        <div class="done-box" id="doneBox">
+          <h3>Terima Kasih!</h3>
+          <p id="doneMsg">Jawapan anda telah dihantar ke Google Sheet (Data_Responden).</p>
+          <button type="button" class="submit-btn" onclick="resetSurvey()">Isi Responden Baharu</button>
         </div>
 
-        <div class="field">
-          <label class="q-label">A4. Bilangan Anak / Number of Children</label>
-          <select name="A4_Number_of_Children" required>
-            <option value="">-- Pilih --</option>
-            <option value="0 Child">0 Child</option>
-            <option value="1 Child">1 Child</option>
-            <option value="2 Child">2 Child</option>
-            <option value="3 Child">3 Child</option>
-            <option value="4 Child">4 Child</option>
-            <option value="5 or more">5 or more</option>
-          </select>
+        <div class="tags">
+          <span>#Data_Responden</span>
+          <span id="tagSection">#BahagianA</span>
+          <span>#UiTM</span>
         </div>
 
-        <div class="field">
-          <label class="q-label">A5. Umur Anak Bongsu / Age of Youngest Child</label>
-          <select name="A5_Age_Youngest_Child" required>
-            <option value="">-- Pilih --</option>
-            <option value="Below 1 year">Below 1 year</option>
-            <option value="1-2 years">1-2 years</option>
-            <option value="3-4 years">3-4 years</option>
-            <option value="5-6 years">5-6 years</option>
-            <option value="7 years and above">7 years and above</option>
-            <option value="Not Applicable">Not Applicable</option>
-          </select>
+        <div class="stats-row">
+          <span id="answeredStat">0 dijawab</span>
+          <span id="rowsStat">0 rekod</span>
+          <span id="meanStat">Purata: -</span>
         </div>
 
-        <div class="field">
-          <label class="q-label">A6. Jabatan / Department</label>
-          <select name="A6_Department" required>
-            <option value="">-- Pilih --</option>
-            <option value="Finance Department">Finance Department</option>
-            <option value="Licensing Department">Licensing Department</option>
-            <option value="Administrative Department">Administrative Department</option>
-            <option value="Property Department">Property Department</option>
-            <option value="Others">Others</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="q-label">A7. Kategori Jawatan / Profession Category</label>
-          <select name="A7_Profession_Category" required>
-            <option value="">-- Pilih --</option>
-            <option value="Staff">Staff</option>
-            <option value="Officer">Officer</option>
-            <option value="Finance Officer">Finance Officer</option>
-            <option value="Accountant">Accountant</option>
-            <option value="Information Technology Officer">Information Technology Officer</option>
-            <option value="Supervisor">Supervisor</option>
-            <option value="Manager">Manager</option>
-            <option value="Others">Others</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="q-label">A8. Jadual Kerja / Work Schedule</label>
-          <select name="A8_Work_Schedule" required>
-            <option value="">-- Pilih --</option>
-            <option value="Normal Office Hours">Normal Office Hours</option>
-            <option value="Shift Duty (Morning / Evening / Night)">Shift Duty (Morning / Evening / Night)</option>
-            <option value="Irregular Working Hours / Flexible">Irregular Working Hours / Flexible</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="q-label">A9. Tempoh Perkhidmatan / Years of Service</label>
-          <select name="A9_Years_of_Service" required>
-            <option value="">-- Pilih --</option>
-            <option value="Less than 1 year">Less than 1 year</option>
-            <option value="1-5 years">1-5 years</option>
-            <option value="6-10 years">6-10 years</option>
-            <option value="11-15 years">11-15 years</option>
-            <option value="More than 15 years">More than 15 years</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="q-label">A10. Status Penggunaan Sistem / Use of Workplace System</label>
-          <select name="A10_Use_of_Workplace" required>
-            <option value="">-- Pilih --</option>
-            <option value="Currently Using">Currently Using</option>
-            <option value="Used Before">Used Before</option>
-            <option value="Planning To Use">Planning To Use</option>
-            <option value="Not Using but Affected by System">Not Using but Affected by System</option>
-          </select>
+        <div class="bottom-bar" id="bottomBar">
+          <button type="button" class="nav-btn" id="prevBtn" onclick="stepQuestion(-1)">‹</button>
+          <div class="nav-info" id="navInfo">Soalan 1 daripada 50</div>
+          <button type="button" class="nav-btn" id="nextBtn" onclick="stepQuestion(1)">›</button>
+          <button type="button" class="submit-btn" id="submitBtn" onclick="submitSurvey()" style="display:none;">Hantar</button>
         </div>
       </div>
 
-      <!-- BAHAGIAN B–E -->
-      <div class="step" id="stepB" data-title="Bahagian B: Kesediaan (Readiness)"></div>
-      <div class="step" id="stepC" data-title="Bahagian C: Kualiti Sistem (Quality)"></div>
-      <div class="step" id="stepD" data-title="Bahagian D: Infrastruktur (Infra)"></div>
-      <div class="step" id="stepE" data-title="Bahagian E: Kecekapan (Efficiency)"></div>
-
-      <div class="nav-btns">
-        <button type="button" class="btn-prev" id="prevBtn" onclick="changeStep(-1)">Kembali</button>
-        <button type="button" class="btn-next" id="nextBtn" onclick="changeStep(1)">Seterusnya</button>
-        <button type="submit" class="btn-submit" id="submitBtn" style="display:none;">Hantar Soal Selidik</button>
-      </div>
-    </form>
-
-    <div class="status-box" id="statusBox">
-      <h2>Terima kasih!</h2>
-      <p id="statusMsg">Maklum balas anda telah dihantar ke Web App Google Sheet.</p>
-      <button type="button" class="btn-next" onclick="location.reload()">Isi Semula</button>
+      <div class="stack-shadow-1"></div>
+      <div class="stack-shadow-2"></div>
     </div>
   </div>
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxdIQgpwLr4ZhNGviayV4vtWe0mJOsFALMjuKzasJIJdMYq4EgNTERLsX_F7pSY1SCGKA/exec";
 
-    const sections = {
-      stepB: {
-        title: "Bahagian B: Kesediaan Penggunaan (Readiness)",
-        prefix: "B",
-        items: [
-          "Saya bersedia menggantikan proses manual dengan sistem digital (Replace Manual).",
-          "Saya tidak berasa tertekan semasa peralihan ke sistem digital (No Transition Stress).",
-          "Saya komited mematuhi prosedur penggunaan sistem (Committed Procedures).",
-          "Saya percaya sistem digital lebih efisien berbanding manual (Digital More Efficient).",
-          "Saya mudah menyesuaikan diri dengan perubahan teknologi (Adapt Tech Changes).",
-          "Saya aktif menggunakan modul-modul dalam sistem (Actively Use Modules).",
-          "Akses kepada sistem adalah mudah bagi saya (Easy Access).",
-          "Saya mempunyai kemahiran yang mencukupi untuk menggunakan sistem (Sufficient Skills).",
-          "Saya bersedia mempelajari fungsi baharu dalam sistem (Willing Learn New).",
-          "Saya yakin dengan penambahbaikan dan naik taraf sistem (Confident Upgrades)."
-        ]
-      },
-      stepC: {
-        title: "Bahagian C: Kualiti Sistem (Quality)",
-        prefix: "C",
-        items: [
-          "Antara muka sistem adalah mesra pengguna (User Friendly UI).",
-          "Masa tindak balas sistem adalah pantas (Rapid Response).",
-          "Operasi sistem berjalan dengan stabil (Stable Operation).",
-          "Maklumat yang dipaparkan oleh sistem adalah tepat (Accurate Info).",
-          "Integrasi antara modul berfungsi dengan baik (Module Integration).",
-          "Kelewatan (latency) adalah rendah walaupun waktu puncak (Low Latency Peak).",
-          "Prestasi sistem sentiasa konsisten (Consistent Performance).",
-          "Tahap keselamatan sistem boleh dipercayai (Reliable Security).",
-          "Carian dan capaian data dapat dilakukan dengan cepat (Quick Retrieval).",
-          "Kualiti teknologi sistem secara keseluruhan adalah tinggi (High Tech Quality)."
-        ]
-      },
-      stepD: {
-        title: "Bahagian D: Infrastruktur (Infrastructure)",
-        prefix: "D",
-        items: [
-          "Komputer/peranti yang dibekalkan sesuai untuk menjalankan sistem (Suitable PC).",
-          "Sambungan internet adalah stabil (Stable Internet).",
-          "Bilangan terminal/peranti adalah mencukupi (Sufficient Terminals).",
-          "Keadaan perkakasan berada dalam keadaan baik (Hardware Condition).",
-          "Tiada gangguan teknikal yang kerap berlaku (No Interruptions).",
-          "Akses kepada rangkaian boleh dipercayai (Reliable Access).",
-          "Kelancaran rangkaian menyokong tugasan harian (Smooth Network).",
-          "Transaksi dapat diproses dengan efisien (Efficient Transactions).",
-          "Perkhidmatan infrastruktur sentiasa konsisten (Consistent Services).",
-          "Sokongan infrastruktur keseluruhan adalah memuaskan (Overall Infra Support)."
-        ]
-      },
-      stepE: {
-        title: "Bahagian E: Kecekapan Kerja (Efficiency)",
-        prefix: "E",
-        items: [
-          "Sistem memendekkan masa penyelesaian tugasan (Shorter Time).",
-          "Sistem membantu mengurangkan kesilapan kerja (Reduce Errors).",
-          "Saya dapat menyiapkan kerja dengan lebih efisien (Complete Efficiently).",
-          "Lebih banyak transaksi dapat diselesaikan (More Transactions).",
-          "Kebergantungan kepada kerja manual berkurangan (Reduce Manual Reliance).",
-          "Sistem membantu mencapai KPI jabatan (Achieve KPI).",
-          "Ketepatan laporan dan rekod meningkat (Improve Accuracy).",
-          "Sistem memudahkan pengurusan beban kerja (Manage Workloads).",
-          "Kualiti hasil kerja menjadi lebih tinggi (Higher Output Quality).",
-          "Sistem mengurangkan kelewatan proses kerja (Reduce Delays)."
-        ]
-      }
-    };
+    const likertOptions = [
+      { value: "1", label: "1 · Sangat Tidak Setuju" },
+      { value: "2", label: "2 · Tidak Setuju" },
+      { value: "3", label: "3 · Neutral" },
+      { value: "4", label: "4 · Setuju" },
+      { value: "5", label: "5 · Sangat Setuju" }
+    ];
 
-    Object.keys(sections).forEach(stepId => {
-      const container = document.getElementById(stepId);
-      const sec = sections[stepId];
-      let html = `<h2>${sec.title}</h2>
-        <div class="scale-legend">
-          <span>1 = Sangat Tidak Setuju</span>
-          <span>3 = Neutral</span>
-          <span>5 = Sangat Setuju</span>
-        </div>`;
+    const questions = [
+      // Bahagian A (10)
+      { key: "A1_Gender", sec: 0, secLabel: "Bahagian A · Demografi", text: "A1. Jantina / Gender", options: ["Male", "Female"] },
+      { key: "A2_Age", sec: 0, secLabel: "Bahagian A · Demografi", text: "A2. Umur / Age", options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"] },
+      { key: "A3_Marital_Status", sec: 0, secLabel: "Bahagian A · Demografi", text: "A3. Status Perkahwinan / Marital Status", options: ["Single", "Married", "Single Parent", "Widowed"] },
+      { key: "A4_Number_of_Children", sec: 0, secLabel: "Bahagian A · Demografi", text: "A4. Bilangan Anak / Number of Children", options: ["0 Child", "1 Child", "2 Child", "3 Child", "4 Child", "5 or more"] },
+      { key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Bahagian A · Demografi", text: "A5. Umur Anak Bongsu / Age of Youngest Child", options: ["Below 1 year", "1-2 years", "3-4 years", "5-6 years", "7 years and above", "Not Applicable"] },
+      { key: "A6_Department", sec: 0, secLabel: "Bahagian A · Demografi", text: "A6. Jabatan / Department", options: ["Finance Department", "Licensing Department", "Administrative Department", "Property Department", "Others"] },
+      { key: "A7_Profession_Category", sec: 0, secLabel: "Bahagian A · Demografi", text: "A7. Kategori Jawatan / Profession Category", options: ["Staff", "Officer", "Finance Officer", "Accountant", "Information Technology Officer", "Supervisor", "Manager", "Others"] },
+      { key: "A8_Work_Schedule", sec: 0, secLabel: "Bahagian A · Demografi", text: "A8. Jadual Kerja / Work Schedule", options: ["Normal Office Hours", "Shift Duty (Morning / Evening / Night)", "Irregular Working Hours / Flexible"] },
+      { key: "A9_Years_of_Service", sec: 0, secLabel: "Bahagian A · Demografi", text: "A9. Tempoh Perkhidmatan / Years of Service", options: ["Less than 1 year", "1-5 years", "6-10 years", "11-15 years", "More than 15 years"] },
+      { key: "A10_Use_of_Workplace", sec: 0, secLabel: "Bahagian A · Demografi", text: "A10. Status Penggunaan Sistem / Use of Workplace", options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by System"] },
 
-      sec.items.forEach((text, idx) => {
-        const qName = `${sec.prefix}${idx + 1}`;
-        html += `<div class="likert-card">
-          <div class="likert-q"><strong>${qName}.</strong> ${text}</div>
-          <div class="likert-scale">
-            ${[1, 2, 3, 4, 5].map(val => `
-              <label class="likert-btn">
-                <input type="radio" name="${qName}" value="${val}" required />
-                <span>${val}</span>
-              </label>
-            `).join("")}
-          </div>
-        </div>`;
+      // Bahagian B (10)
+      ...["Replace Manual", "No Transition Stress", "Committed Procedures", "Digital More Efficient", "Adapt Tech Changes", "Actively Use Modules", "Easy Access", "Sufficient Skills", "Willing Learn New", "Confident Upgrades"].map((lbl, i) => ({
+        key: `B${i + 1}`, sec: 1, secLabel: "Bahagian B · Kesediaan", text: `B${i + 1}. Penilaian kesediaan sistem (${lbl})?`, options: likertOptions
+      })),
+
+      // Bahagian C (10)
+      ...["User Friendly UI", "Rapid Response", "Stable Operation", "Accurate Info", "Module Integration", "Low Latency Peak", "Consistent Performance", "Reliable Security", "Quick Retrieval", "High Tech Quality"].map((lbl, i) => ({
+        key: `C${i + 1}`, sec: 2, secLabel: "Bahagian C · Kualiti", text: `C${i + 1}. Penilaian kualiti sistem (${lbl})?`, options: likertOptions
+      })),
+
+      // Bahagian D (10)
+      ...["Suitable PC", "Stable Internet", "Sufficient Terminals", "Hardware Condition", "No Interruptions", "Reliable Access", "Smooth Network", "Efficient Transactions", "Consistent Services", "Overall Infra Support"].map((lbl, i) => ({
+        key: `D${i + 1}`, sec: 3, secLabel: "Bahagian D · Infrastruktur", text: `D${i + 1}. Penilaian infrastruktur (${lbl})?`, options: likertOptions
+      })),
+
+      // Bahagian E (10)
+      ...["Shorter Time", "Reduce Errors", "Complete Efficiently", "More Transactions", "Reduce Manual Reliance", "Achieve KPI", "Improve Accuracy", "Manage Workloads", "Higher Output Quality", "Reduce Delays"].map((lbl, i) => ({
+        key: `E${i + 1}`, sec: 4, secLabel: "Bahagian E · Kecekapan", text: `E${i + 1}. Penilaian kecekapan kerja (${lbl})?`, options: likertOptions
+      }))
+    ];
+
+    const answers = {};
+    let currentIndex = 0;
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById("secTitle").textContent = q.secLabel;
+      document.getElementById("tagSection").textContent = `#Bahagian${["A","B","C","D","E"][q.sec]}`;
+      document.getElementById("qText").textContent = q.text;
+      document.getElementById("qCounter").textContent = `${currentIndex + 1} / ${questions.length}`;
+      document.getElementById("navInfo").textContent = `Soalan ${currentIndex + 1} daripada ${questions.length}`;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.sec) === q.sec);
       });
-      container.innerHTML = html;
+
+      const list = document.getElementById("optionsList");
+      list.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const value = typeof opt === "string" ? opt : opt.value;
+        const label = typeof opt === "string" ? opt : opt.label;
+        const isSelected = answers[q.key] === value;
+
+        const row = document.createElement("label");
+        row.className = `option-item${isSelected ? " selected" : ""}`;
+        row.innerHTML = `
+          <input type="radio" name="${q.key}" value="${value}" ${isSelected ? "checked" : ""} />
+          <span class="radio-ring"></span>
+          <span>${label}</span>
+        `;
+        row.addEventListener("click", () => {
+          answers[q.key] = value;
+          renderQuestion();
+          updateStats();
+          if (currentIndex < questions.length - 1) {
+            setTimeout(() => { currentIndex++; renderQuestion(); }, 170);
+          }
+        });
+        list.appendChild(row);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const isLast = currentIndex === questions.length - 1;
+      document.getElementById("nextBtn").style.display = isLast ? "none" : "inline-block";
+      document.getElementById("submitBtn").style.display = isLast ? "inline-block" : "none";
+      updateStats();
+    }
+
+    function updateStats() {
+      const count = Object.keys(answers).length;
+      document.getElementById("answeredStat").textContent = `${count}/${questions.length} dijawab`;
+
+      const likertVals = Object.entries(answers)
+        .filter(([k]) => /^[BCDE]\d+$/.test(k))
+        .map(([, v]) => Number(v));
+      if (likertVals.length) {
+        const avg = (likertVals.reduce((a, b) => a + b, 0) / likertVals.length).toFixed(2);
+        document.getElementById("meanStat").textContent = `Purata: ${avg}`;
+      } else {
+        document.getElementById("meanStat").textContent = "Purata: -";
+      }
+    }
+
+    function stepQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < questions.length) {
+        currentIndex = next;
+        renderQuestion();
+      }
+    }
+
+    function jumpToFirstUnanswered() {
+      const idx = questions.findIndex(q => !answers[q.key]);
+      if (idx !== -1) {
+        currentIndex = idx;
+        renderQuestion();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sec = Number(btn.dataset.sec);
+        const idx = questions.findIndex(q => q.sec === sec);
+        if (idx !== -1) {
+          currentIndex = idx;
+          renderQuestion();
+        }
+      });
     });
+
+    document.getElementById("likeBtn").addEventListener("click", function () {
+      this.classList.toggle("liked");
+    });
+
+    function copyLink() {
+      navigator.clipboard?.writeText(location.href);
+      alert("Pautan borang disalin.");
+    }
 
     async function checkApiHealth() {
       const dot = document.getElementById("apiDot");
       const text = document.getElementById("apiText");
       try {
         const res = await fetch(`${WEB_APP_URL}?action=status`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error();
         const json = await res.json();
-        dot.className = "dot ok";
-        text.textContent = json.totalRows != null ? `Web App Aktif (${json.totalRows} baris)` : "Web App Aktif";
-      } catch (e) {
-        dot.className = "dot err";
-        text.textContent = "Semak akses Web App (GET)";
-      }
-    }
-
-    let currentStep = 0;
-    const steps = document.querySelectorAll(".step");
-    const progressBar = document.getElementById("progressBar");
-    const sectionLabel = document.getElementById("sectionLabel");
-    const stepText = document.getElementById("stepText");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const submitBtn = document.getElementById("submitBtn");
-
-    function updateUI() {
-      steps.forEach((s, i) => s.classList.toggle("active", i === currentStep));
-      progressBar.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
-      sectionLabel.textContent = steps[currentStep].dataset.title;
-      stepText.textContent = `Langkah ${currentStep + 1} / ${steps.length}`;
-      prevBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
-      nextBtn.style.display = currentStep === steps.length - 1 ? "none" : "inline-block";
-      submitBtn.style.display = currentStep === steps.length - 1 ? "inline-block" : "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function validateStep(index) {
-      const inputs = steps[index].querySelectorAll("select, input[type='radio']");
-      const radioGroups = new Set();
-      for (const el of inputs) {
-        if (el.tagName === "SELECT" && !el.value) {
-          el.reportValidity();
-          return false;
+        dot.className = "status-dot ok";
+        text.textContent = "Web App aktif";
+        if (json.totalRows != null) {
+          document.getElementById("rowsStat").textContent = `${json.totalRows} rekod`;
         }
-        if (el.type === "radio") radioGroups.add(el.name);
+      } catch {
+        dot.className = "status-dot err";
+        text.textContent = "Semak akses GET";
       }
-      for (const name of radioGroups) {
-        const checked = steps[index].querySelector(`input[name="${name}"]:checked`);
-        if (!checked) {
-          alert(`Sila jawab soalan ${name} sebelum meneruskan.`);
-          return false;
-        }
-      }
-      return true;
     }
 
-    function changeStep(dir) {
-      if (dir === 1 && !validateStep(currentStep)) return;
-      currentStep += dir;
-      updateUI();
-    }
+    async function submitSurvey() {
+      const missing = questions.filter(q => !answers[q.key]);
+      if (missing.length) {
+        alert(`Masih ada ${missing.length} soalan belum dijawab (contoh: ${missing[0].key}).`);
+        currentIndex = questions.findIndex(q => q.key === missing[0].key);
+        renderQuestion();
+        return;
+      }
 
-    document.getElementById("surveyForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      if (!validateStep(currentStep)) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Menghantar...";
-
-      const formData = new FormData(this);
-      const payload = {};
-      formData.forEach((value, key) => { payload[key] = value; });
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Menghantar...";
 
       try {
         await fetch(WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(answers)
         });
 
-        this.style.display = "none";
-        document.getElementById("statusBox").style.display = "block";
-        progressBar.style.width = "100%";
+        document.getElementById("questionArea").style.display = "none";
+        document.getElementById("bottomBar").style.display = "none";
+        document.getElementById("doneBox").style.display = "block";
         checkApiHealth();
       } catch (err) {
-        alert("Ralat semasa menghantar data: " + err.message);
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Hantar Soal Selidik";
+        alert("Ralat penghantaran: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Hantar";
       }
-    });
+    }
 
-    updateUI();
+    function resetSurvey() {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      currentIndex = 0;
+      document.getElementById("doneBox").style.display = "none";
+      document.getElementById("questionArea").style.display = "block";
+      document.getElementById("bottomBar").style.display = "flex";
+      renderQuestion();
+    }
+
+    renderQuestion();
     checkApiHealth();
   </script>
 </body>
