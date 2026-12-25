@@ -82,23 +82,23 @@
       text-transform: uppercase;
     }
 
-    /* Segmented Tabs */
+    /* Segmented Tabs (A, B, C, D, E, Ringkasan) */
     .tabs-wrap {
       background: #dce5f1;
       border-radius: 999px;
       padding: 5px;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: clamp(3px, 1vw, 6px);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(3px, 1vw, 5px);
       margin-bottom: clamp(14px, 3vw, 22px);
     }
     .tab-btn {
       border: none;
       background: transparent;
       color: #6b7d94;
-      font-size: clamp(0.75rem, 2vw, 0.9rem);
+      font-size: clamp(0.7rem, 1.8vw, 0.86rem);
       font-weight: 600;
-      padding: clamp(8px, 1.8vw, 11px) 6px;
+      padding: clamp(8px, 1.8vw, 10px) 6px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -286,6 +286,78 @@
       transform: scale(1);
     }
 
+    /* Summary / Overview Tab */
+    .summary-area { display: none; }
+    .summary-note {
+      font-size: 0.82rem;
+      color: #64748b;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .cat-card {
+      border: 1px solid var(--border);
+      background: #fbfcfe;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cat-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #3c5a79;
+    }
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #e6eef7;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bar-row { margin-bottom: 8px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .bar-meta span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bar-meta strong { white-space: nowrap; color: #1e293b; }
+    .bar-track {
+      height: 8px;
+      background: #e5ecf4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .cat-card.top-cat .bar-fill { background: #3b6998; }
+
     /* Stats */
     .meta-footer {
       display: flex;
@@ -467,6 +539,9 @@
       .options-list.demo-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     /* Desktop / Large Screens */
@@ -501,6 +576,7 @@
       <button type="button" class="tab-btn" data-sec="2">C</button>
       <button type="button" class="tab-btn" data-sec="3">D</button>
       <button type="button" class="tab-btn" data-sec="4">E</button>
+      <button type="button" class="tab-btn" data-sec="summary" title="Keseluruhan Survey">Top</button>
     </div>
 
     <div class="stack-wrap">
@@ -518,7 +594,7 @@
           </div>
           <div class="head-actions">
             <button type="button" class="action-icon liked" id="likeBtn" title="Tanda">♥</button>
-            <button type="button" class="action-icon" id="syncBtn" title="Segerak status Web App" aria-label="Segerak status Web App" onclick="syncStatus()">↻</button>
+            <button type="button" class="action-icon" id="syncBtn" title="Segerak status &amp; ringkasan" aria-label="Segerak status &amp; ringkasan" onclick="syncStatus()">↻</button>
           </div>
         </div>
 
@@ -528,6 +604,13 @@
             <span class="q-counter" id="qCounter">1 / 50</span>
           </div>
           <div class="options-list" id="optionsList"></div>
+        </div>
+
+        <div class="summary-area" id="summaryArea">
+          <div class="summary-note" id="summaryNote">
+            Memaparkan pilihan/skor tertinggi mengikut kategori berdasarkan data Web App (jika tersedia) atau jawapan semasa sesi ini.
+          </div>
+          <div class="summary-grid" id="summaryGrid"></div>
         </div>
 
         <div class="done-box" id="doneBox">
@@ -602,78 +685,18 @@
 
     const questions = [
       // SECTION A: DEMOGRAPHIC PROFILE (10)
-      {
-        key: "A1_Gender", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A1. Gender",
-        options: ["Male", "Female"]
-      },
-      {
-        key: "A2_Age", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A2. Age",
-        options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"]
-      },
-      {
-        key: "A3_Marital_Status", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A3. Marital Status",
-        options: ["Married", "Divorce", "Single Parent", "Widowed"]
-      },
-      {
-        key: "A4_Number_of_Children", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A4. Number of Children",
-        options: ["1 Child", "2 Child", "3 Child", "4 Child"]
-      },
-      {
-        key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A5. Age of Youngest Child",
-        options: ["Below 1 year", "1–2 years", "3–4 years", "5–6 years", "7 years and above"]
-      },
-      {
-        key: "A6_Department", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A6. Department or Unit",
-        options: [
-          "Finance Department",
-          "Enforcement Department",
-          "Administrative Department",
-          "Property Department",
-          "Health Department",
-          "Licensing Department",
-          "Others"
-        ]
-      },
-      {
-        key: "A7_Profession_Category", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A7. Profession Category?",
-        options: [
-          "Staff",
-          "Officer",
-          "Finance Officer",
-          "Information Technology Officer",
-          "Manager",
-          "Supervisor",
-          "Accountant"
-        ]
-      },
-      {
-        key: "A8_Work_Schedule", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A8. Work Schedule?",
-        options: [
-          "Normal Office Hours",
-          "Shift Duty ( Morning / Evening / Night )",
-          "Irregular Working Hours (Waktu Kerja Anjal)"
-        ]
-      },
-      {
-        key: "A9_Years_of_Service", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A9. Years of Service?",
-        options: ["Less than 1 year", "1–5 years", "6–10 years", "11–15 years", "More than 15 years"]
-      },
-      {
-        key: "A10_Use_of_Workplace", sec: 0, secLabel: "Section A · Demographic Profile",
-        text: "A10. Use of workplace?",
-        options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by Workplace"]
-      },
+      { key: "A1_Gender", sec: 0, secLabel: "Section A · Demographic Profile", text: "A1. Gender", options: ["Male", "Female"] },
+      { key: "A2_Age", sec: 0, secLabel: "Section A · Demographic Profile", text: "A2. Age", options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"] },
+      { key: "A3_Marital_Status", sec: 0, secLabel: "Section A · Demographic Profile", text: "A3. Marital Status", options: ["Married", "Divorce", "Single Parent", "Widowed"] },
+      { key: "A4_Number_of_Children", sec: 0, secLabel: "Section A · Demographic Profile", text: "A4. Number of Children", options: ["1 Child", "2 Child", "3 Child", "4 Child"] },
+      { key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Section A · Demographic Profile", text: "A5. Age of Youngest Child", options: ["Below 1 year", "1–2 years", "3–4 years", "5–6 years", "7 years and above"] },
+      { key: "A6_Department", sec: 0, secLabel: "Section A · Demographic Profile", text: "A6. Department or Unit", options: ["Finance Department", "Enforcement Department", "Administrative Department", "Property Department", "Health Department", "Licensing Department", "Others"] },
+      { key: "A7_Profession_Category", sec: 0, secLabel: "Section A · Demographic Profile", text: "A7. Profession Category?", options: ["Staff", "Officer", "Finance Officer", "Information Technology Officer", "Manager", "Supervisor", "Accountant"] },
+      { key: "A8_Work_Schedule", sec: 0, secLabel: "Section A · Demographic Profile", text: "A8. Work Schedule?", options: ["Normal Office Hours", "Shift Duty ( Morning / Evening / Night )", "Irregular Working Hours (Waktu Kerja Anjal)"] },
+      { key: "A9_Years_of_Service", sec: 0, secLabel: "Section A · Demographic Profile", text: "A9. Years of Service?", options: ["Less than 1 year", "1–5 years", "6–10 years", "11–15 years", "More than 15 years"] },
+      { key: "A10_Use_of_Workplace", sec: 0, secLabel: "Section A · Demographic Profile", text: "A10. Use of workplace?", options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by Workplace"] },
 
-      // SECTION B: SYSTEM READINESS AND ACCESSIBILITY OF THE DBKL CORE SYSTEM (DCoS) (10)
+      // SECTION B (10)
       ...[
         "I am ready to use DCoS fully to replace manual methods.",
         "The transition to digital systems does not cause stress to me.",
@@ -685,15 +708,9 @@
         "I have sufficient knowledge and skills to use DCoS effectively.",
         "I am willing to learn new functions or modules introduced in DCoS.",
         "I am confident in using DCoS effectively even when system changes or upgrades are introduced."
-      ].map((qText, i) => ({
-        key: `B${i + 1}`,
-        sec: 1,
-        secLabel: "Section B · System Readiness",
-        text: `B${i + 1}. ${qText}`,
-        options: likertOptions
-      })),
+      ].map((qText, i) => ({ key: `B${i + 1}`, sec: 1, secLabel: "Section B · System Readiness", text: `B${i + 1}. ${qText}`, options: likertOptions })),
 
-      // SECTION C: SYSTEM QUALITY OF THE DBKL CORE SYSTEM (DCoS) (10)
+      // SECTION C (10)
       ...[
         "The DCoS interface is user-friendly and easy to navigate.",
         "DCoS provides a rapid response when processing transactions.",
@@ -705,15 +722,9 @@
         "DCoS provides reliable security features to protect financial records.",
         "Financial reports and records in DCoS can be retrieved quickly when needed.",
         "Overall, DCoS demonstrates high technical quality in supporting financial operations."
-      ].map((qText, i) => ({
-        key: `C${i + 1}`,
-        sec: 2,
-        secLabel: "Section C · System Quality",
-        text: `C${i + 1}. ${qText}`,
-        options: likertOptions
-      })),
+      ].map((qText, i) => ({ key: `C${i + 1}`, sec: 2, secLabel: "Section C · System Quality", text: `C${i + 1}. ${qText}`, options: likertOptions })),
 
-      // SECTION D: QUALITY OF WORKPLACE TECHNICAL INFRASTRUCTURE SUFFICIENCY (10)
+      // SECTION D (10)
       ...[
         "The computer provided is suitable for running DCoS applications.",
         "The internet connection in the office is always stable and fast.",
@@ -725,15 +736,9 @@
         "The workplace network supports efficient financial transactions.",
         "The technical infrastructure ensures consistent access to DCoS financial services.",
         "Overall, the quality of the workplace technical infrastructure effectively supports my daily work using DCoS."
-      ].map((qText, i) => ({
-        key: `D${i + 1}`,
-        sec: 3,
-        secLabel: "Section D · Technical Infrastructure",
-        text: `D${i + 1}. ${qText}`,
-        options: likertOptions
-      })),
+      ].map((qText, i) => ({ key: `D${i + 1}`, sec: 3, secLabel: "Section D · Technical Infrastructure", text: `D${i + 1}. ${qText}`, options: likertOptions })),
 
-      // SECTION E: WORK EFFICIENCY AMONG STAFF (10)
+      // SECTION E (10)
       ...[
         "Using DCoS allows me to complete tasks in a shorter time.",
         "I can reduce data entry errors through DCoS.",
@@ -745,28 +750,41 @@
         "I am able to manage higher workloads more effectively with the support of DCoS.",
         "Overall, the quality of my work output has increased with the use of DCoS.",
         "DCoS reduces delays in completing routine financial workflows."
-      ].map((qText, i) => ({
-        key: `E${i + 1}`,
-        sec: 4,
-        secLabel: "Section E · Work Efficiency",
-        text: `E${i + 1}. ${qText}`,
-        options: likertOptions
-      }))
+      ].map((qText, i) => ({ key: `E${i + 1}`, sec: 4, secLabel: "Section E · Work Efficiency", text: `E${i + 1}. ${qText}`, options: likertOptions }))
+    ];
+
+    const sectionMeta = [
+      { sec: 0, title: "Kategori A · Demografi", metric: "counts" },
+      { sec: 1, title: "Kategori B · Kesiapsiagaan", metric: "likert" },
+      { sec: 2, title: "Kategori C · Kualiti Sistem", metric: "likert" },
+      { sec: 3, title: "Kategori D · Infrastruktur", metric: "likert" },
+      { sec: 4, title: "Kategori E · Kecekapan Kerja", metric: "likert" }
     ];
 
     const answers = {};
     let currentIndex = 0;
+    let isSummaryTab = false;
+    let remoteSummary = null; // Optional backend breakdown from Apps Script
+
+    function setActiveTab(secValue) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", String(btn.dataset.sec) === String(secValue));
+      });
+    }
 
     function renderQuestion() {
+      isSummaryTab = false;
+      document.getElementById("doneBox").style.display = "none";
+      document.getElementById("summaryArea").style.display = "none";
+      document.getElementById("questionArea").style.display = "block";
+      document.getElementById("bottomBar").style.display = "flex";
+
       const q = questions[currentIndex];
       document.getElementById("secTitle").textContent = q.secLabel;
       document.getElementById("qText").textContent = q.text;
       document.getElementById("qCounter").textContent = `${currentIndex + 1} / ${questions.length}`;
       document.getElementById("navInfo").textContent = `Soalan ${currentIndex + 1} daripada ${questions.length}`;
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.sec) === q.sec);
-      });
+      setActiveTab(q.sec);
 
       const list = document.getElementById("optionsList");
       const isLikert = q.sec !== 0;
@@ -790,7 +808,7 @@
           renderQuestion();
           updateStats();
           if (currentIndex < questions.length - 1) {
-            setTimeout(() => { currentIndex++; renderQuestion(); }, 170);
+            setTimeout(() => { if (!isSummaryTab) { currentIndex++; renderQuestion(); } }, 170);
           }
         });
         list.appendChild(row);
@@ -800,6 +818,103 @@
       const isLast = currentIndex === questions.length - 1;
       document.getElementById("nextBtn").style.display = isLast ? "none" : "inline-block";
       document.getElementById("submitBtn").style.display = isLast ? "inline-block" : "none";
+      updateStats();
+    }
+
+    function computeLocalCategoryRanking() {
+      return sectionMeta.map(meta => {
+        const secQuestions = questions.filter(q => q.sec === meta.sec);
+
+        if (meta.metric === "counts") {
+          const tally = {};
+          secQuestions.forEach(q => {
+            const v = answers[q.key];
+            if (v) tally[v] = (tally[v] || 0) + 1;
+          });
+          const entries = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+          const maxVal = entries[0]?.[1] || 1;
+          return {
+            ...meta,
+            headline: entries[0] ? `${entries[0][0]} (${entries[0][1]})` : "Belum dijawab",
+            items: entries.slice(0, 3).map(([label, val]) => ({
+              label,
+              valueText: `${val} jawapan`,
+              pct: Math.round((val / maxVal) * 100)
+            }))
+          };
+        }
+
+        const scored = secQuestions.map(q => {
+          const raw = answers[q.key];
+          return { key: q.key, label: q.text, score: raw ? Number(raw) : null };
+        }).filter(x => x.score !== null);
+
+        scored.sort((a, b) => b.score - a.score);
+        const avg = scored.length
+          ? (scored.reduce((acc, x) => acc + x.score, 0) / scored.length).toFixed(2)
+          : null;
+
+        return {
+          ...meta,
+          headline: avg ? `Purata ${avg}/5` : "Belum dijawab",
+          items: scored.slice(0, 3).map(x => ({
+            label: x.label,
+            valueText: `${x.score}/5`,
+            pct: Math.round((x.score / 5) * 100)
+          }))
+        };
+      });
+    }
+
+    function renderSummaryTab() {
+      isSummaryTab = true;
+      setActiveTab("summary");
+      document.getElementById("doneBox").style.display = "none";
+      document.getElementById("questionArea").style.display = "none";
+      document.getElementById("bottomBar").style.display = "none";
+      document.getElementById("summaryArea").style.display = "block";
+
+      document.getElementById("secTitle").textContent = "Tab Top · Ringkasan Tertinggi Mengikut Kategori";
+
+      const grid = document.getElementById("summaryGrid");
+      const note = document.getElementById("summaryNote");
+
+      const categories = remoteSummary?.categories || computeLocalCategoryRanking();
+      note.textContent = remoteSummary?.sourceText
+        ? remoteSummary.sourceText
+        : "Sumber: Jawapan sesi semasa (jika Apps Script mengembalikan `categories`, tab ini akan memaparkan agregat semua peserta secara automatik).";
+
+      const maxScoreRef = categories
+        .filter(c => c.metric !== "counts" && c.headline !== "Belum dijawab")
+        .map(c => parseFloat(c.headline.replace(/[^\d.]/g, "")) || 0);
+      const topScore = Math.max(0, ...maxScoreRef);
+
+      grid.innerHTML = categories.map(cat => {
+        const numeric = parseFloat(cat.headline.replace(/[^\d.]/g, "")) || 0;
+        const isTop = cat.metric !== "counts" && topScore > 0 && numeric === topScore;
+        const rowsHtml = cat.items && cat.items.length
+          ? cat.items.map(it => `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>${it.label}</span>
+                  <strong>${it.valueText}</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.max(6, Math.min(100, it.pct))}%"></div></div>
+              </div>
+            `).join("")
+          : `<div class="bar-meta"><span>Tiada data direkodkan lagi</span><strong>-</strong></div>`;
+
+        return `
+          <div class="cat-card${isTop ? " top-cat" : ""}">
+            <div class="cat-head">
+              <div class="cat-title">${cat.title}</div>
+              <div class="cat-badge">${isTop ? "★ " : ""}${cat.headline}</div>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      }).join("");
+
       updateStats();
     }
 
@@ -836,6 +951,10 @@
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (btn.dataset.sec === "summary") {
+          renderSummaryTab();
+          return;
+        }
         const sec = Number(btn.dataset.sec);
         const idx = questions.findIndex(q => q.sec === sec);
         if (idx !== -1) {
@@ -860,6 +979,7 @@
       btn.disabled = true;
       btn.classList.add("syncing");
       await checkApiHealth();
+      if (isSummaryTab) renderSummaryTab();
       setTimeout(() => {
         btn.classList.remove("syncing");
         btn.disabled = false;
@@ -879,6 +999,12 @@
         text.textContent = "Web App aktif";
         if (json.totalRows != null) {
           document.getElementById("rowsStat").textContent = `${json.totalRows} rekod`;
+        }
+        if (Array.isArray(json.categories)) {
+          remoteSummary = {
+            categories: json.categories,
+            sourceText: `Sumber: Agregat semua peserta (${json.totalRows ?? 0} rekod) daripada Web App.`
+          };
         }
       } catch {
         dot.className = "status-dot err";
@@ -908,6 +1034,7 @@
         });
 
         document.getElementById("questionArea").style.display = "none";
+        document.getElementById("summaryArea").style.display = "none";
         document.getElementById("bottomBar").style.display = "none";
         document.getElementById("doneBox").style.display = "block";
         checkApiHealth();
@@ -922,8 +1049,6 @@
       Object.keys(answers).forEach(k => delete answers[k]);
       currentIndex = 0;
       document.getElementById("doneBox").style.display = "none";
-      document.getElementById("questionArea").style.display = "block";
-      document.getElementById("bottomBar").style.display = "flex";
       renderQuestion();
     }
 
