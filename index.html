@@ -182,13 +182,25 @@
       border: none;
       background: transparent;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: #6b84a3;
       padding: 6px;
       border-radius: 8px;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, color 0.15s ease;
     }
     .action-icon:hover { background: var(--surface-soft); }
     .action-icon.liked { color: var(--heart); }
+
+    @keyframes syncSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .action-icon.syncing {
+      color: var(--accent-dark);
+      animation: syncSpin 0.85s linear infinite;
+    }
 
     .q-header-row {
       display: flex;
@@ -513,7 +525,7 @@
           </div>
           <div class="head-actions">
             <button type="button" class="action-icon liked" id="likeBtn" title="Tanda">♥</button>
-            <button type="button" class="action-icon" id="copyBtn" title="Salin pautan" onclick="copyLink()">➤</button>
+            <button type="button" class="action-icon" id="syncBtn" title="Segerak status Web App" aria-label="Segerak status Web App" onclick="syncStatus()">↻</button>
           </div>
         </div>
 
@@ -857,14 +869,22 @@
       this.setAttribute("aria-expanded", String(expanded));
     });
 
-    function copyLink() {
-      navigator.clipboard?.writeText(location.href);
-      alert("Pautan borang disalin.");
+    async function syncStatus() {
+      const btn = document.getElementById("syncBtn");
+      btn.disabled = true;
+      btn.classList.add("syncing");
+      await checkApiHealth();
+      setTimeout(() => {
+        btn.classList.remove("syncing");
+        btn.disabled = false;
+      }, 450);
     }
 
     async function checkApiHealth() {
       const dot = document.getElementById("apiDot");
       const text = document.getElementById("apiText");
+      dot.className = "status-dot";
+      text.textContent = "Menyemak Web App...";
       try {
         const res = await fetch(`${WEB_APP_URL}?action=status`, { cache: "no-store" });
         if (!res.ok) throw new Error();
