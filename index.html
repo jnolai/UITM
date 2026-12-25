@@ -286,21 +286,14 @@
       transform: scale(1);
     }
 
-    /* Tags & Stats */
+    /* Stats */
     .meta-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 8px 16px;
       margin-top: 16px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: #9aa7b8;
     }
     .stats-row {
       display: flex;
@@ -544,12 +537,6 @@
         </div>
 
         <div class="meta-footer">
-          <div class="tags">
-            <span>#DBKL_DCoS</span>
-            <span id="tagSection">#SectionA</span>
-            <span>#UiTM</span>
-          </div>
-
           <div class="stats-row">
             <span id="answeredStat">0 dijawab</span>
             <span id="rowsStat">0 rekod</span>
@@ -773,7 +760,6 @@
     function renderQuestion() {
       const q = questions[currentIndex];
       document.getElementById("secTitle").textContent = q.secLabel;
-      document.getElementById("tagSection").textContent = `#Section${["A","B","C","D","E"][q.sec]}`;
       document.getElementById("qText").textContent = q.text;
       document.getElementById("qCounter").textContent = `${currentIndex + 1} / ${questions.length}`;
       document.getElementById("navInfo").textContent = `Soalan ${currentIndex + 1} daripada ${questions.length}`;
