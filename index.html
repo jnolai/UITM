@@ -399,6 +399,14 @@
     let isSummaryTab = false;
     let remoteSummary = null;
     let remoteGender = null;
+    let autoAdvanceTimer = null;
+
+    function clearAutoAdvance() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
 
     function getUnansweredInSection(sec) {
       return questions.filter(q => q.sec === sec && !answers[q.key]);
@@ -446,6 +454,7 @@
     }
 
     function renderQuestion() {
+      clearAutoAdvance();
       isSummaryTab = false;
       document.getElementById("doneBox").style.display = "none";
       document.getElementById("summaryArea").style.display = "none";
@@ -476,26 +485,34 @@
           <span class="radio-ring"></span>
           <span>${label}</span>
         `;
-        row.addEventListener("click", () => {
+
+        const input = row.querySelector("input");
+        input.addEventListener("change", () => {
+          clearAutoAdvance();
           answers[q.key] = value;
-          renderQuestion();
+
+          list.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+          row.classList.add("selected");
           updateStats();
 
           if (currentIndex < questions.length - 1) {
-            setTimeout(() => {
+            const expectedKey = q.key;
+            autoAdvanceTimer = setTimeout(() => {
               if (isSummaryTab) return;
+              if (questions[currentIndex]?.key !== expectedKey) return;
+
               const nextQ = questions[currentIndex + 1];
               if (nextQ.sec !== q.sec && !isSectionComplete(q.sec)) {
                 const missing = getUnansweredInSection(q.sec)[0];
                 currentIndex = questions.findIndex(item => item.key === missing.key);
-                renderQuestion();
               } else {
                 currentIndex++;
-                renderQuestion();
               }
-            }, 170);
+              renderQuestion();
+            }, 180);
           }
         });
+
         list.appendChild(row);
       });
 
@@ -561,6 +578,7 @@
     }
 
     function renderSummaryTab() {
+      clearAutoAdvance();
       isSummaryTab = true;
       setActiveTab("summary");
       document.getElementById("doneBox").style.display = "none";
@@ -605,6 +623,7 @@
     }
 
     function stepQuestion(delta) {
+      clearAutoAdvance();
       const next = currentIndex + delta;
       if (next < 0 || next >= questions.length) return;
 
@@ -627,12 +646,14 @@
     }
 
     function jumpToFirstUnanswered() {
+      clearAutoAdvance();
       const idx = questions.findIndex(q => !answers[q.key]);
       if (idx !== -1) { currentIndex = idx; renderQuestion(); }
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        clearAutoAdvance();
         if (btn.dataset.sec === "summary") { renderSummaryTab(); return; }
         const sec = Number(btn.dataset.sec);
         const blocker = getFirstUnansweredBeforeSection(sec);
@@ -737,6 +758,7 @@
     }
 
     async function submitSurvey() {
+      clearAutoAdvance();
       const missing = questions.filter(q => !answers[q.key]);
       if (missing.length) {
         alert(`Masih ada ${missing.length} soalan belum dijawab (contoh: ${missing[0].key}).`);
@@ -767,6 +789,7 @@
     }
 
     function resetSurvey() {
+      clearAutoAdvance();
       Object.keys(answers).forEach(k => delete answers[k]);
       currentIndex = 0;
       document.getElementById("doneBox").style.display = "none";
