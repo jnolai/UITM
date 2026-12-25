@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Q&amp;A Survey | DBKL Core System (DCoS)</title>
+  <title>THE EFFECTIVENESS OF ELECTRONIC FINANCIAL SYSTEMS TOWARDS WORK EFFICIENCY IN THE DBKL CORE SYSTEM (DCOS) AMONG STAFF AT DEWAN BANDARAYA KUALA LUMPUR</title>
   <style>
     :root {
       --bg: #e7eef7;
@@ -52,7 +52,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       padding: 4px 2px 14px;
     }
     .icon-btn {
@@ -72,11 +72,14 @@
     .icon-btn:hover { background: #ffffff; }
     .icon-btn:active { transform: scale(0.95); }
     .top-title {
-      font-size: clamp(1rem, 2.6vw, 1.25rem);
+      flex: 1;
+      font-size: clamp(0.76rem, 1.75vw, 0.96rem);
+      line-height: 1.38;
       font-weight: 700;
       color: #4f739a;
       letter-spacing: 0.2px;
       text-align: center;
+      text-transform: uppercase;
     }
 
     /* Segmented Tabs */
@@ -440,36 +443,6 @@
       margin-bottom: 6px;
     }
     .footer-detail-row strong { color: #2b3544; }
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .footer-chip {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: #496b8f;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .footer-chip:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .footer-toast {
-      margin-top: 8px;
-      font-size: 0.74rem;
-      color: var(--ok);
-      font-weight: 600;
-      min-height: 16px;
-    }
 
     /* Tablet & Landscape */
     @media (min-width: 640px) {
@@ -513,7 +486,7 @@
   <div class="phone-frame">
     <div class="top-bar">
       <button type="button" class="icon-btn" title="Jump to unanswered" onclick="jumpToFirstUnanswered()">☰</button>
-      <div class="top-title">DCoS Survey</div>
+      <div class="top-title">THE EFFECTIVENESS OF ELECTRONIC FINANCIAL SYSTEMS TOWARDS WORK EFFICIENCY IN THE DBKL CORE SYSTEM (DCOS) AMONG STAFF AT DEWAN BANDARAYA KUALA LUMPUR</div>
       <button type="button" class="icon-btn" title="Status Web App" onclick="checkApiHealth()">🔔</button>
     </div>
 
@@ -613,13 +586,6 @@
           <span>Institusi</span>
           <strong>Universiti Teknologi MARA (UiTM)</strong>
         </div>
-
-        <div class="footer-actions">
-          <button type="button" class="footer-chip" onclick="copyResearcherInfo()">Salin Info Penyelidik</button>
-          <a class="footer-chip" href="mailto:2022988665@student.uitm.edu.my">E-mel UiTM</a>
-          <a class="footer-chip" href="tel:01123732731">Telefon</a>
-        </div>
-        <div class="footer-toast" id="footerToast" role="status" aria-live="polite"></div>
       </div>
     </footer>
   </div>
@@ -890,14 +856,6 @@
       const expanded = footer.classList.toggle("open");
       this.setAttribute("aria-expanded", String(expanded));
     });
-
-    function copyResearcherInfo() {
-      const text = "NUR QISTINA BINTI ABDUL HAMID\nBachelor of Administrative Science (Hons)\nStudent ID : 2022988665";
-      navigator.clipboard?.writeText(text);
-      const toast = document.getElementById("footerToast");
-      toast.textContent = "Maklumat penyelidik disalin.";
-      setTimeout(() => { toast.textContent = ""; }, 2200);
-    }
 
     function copyLink() {
       navigator.clipboard?.writeText(location.href);
