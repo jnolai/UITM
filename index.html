@@ -68,8 +68,12 @@
       font-size: clamp(0.7rem, 1.8vw, 0.86rem); font-weight: 600;
       padding: clamp(8px, 1.8vw, 10px) 6px; border-radius: 999px;
       cursor: pointer; transition: all 0.2s ease; white-space: nowrap; min-height: 36px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     }
     .tab-btn.active { background: #ffffff; color: #4a6d92; box-shadow: 0 6px 16px rgba(71, 102, 138, 0.16); }
+    .tab-btn.locked { opacity: 0.45; cursor: not-allowed; }
+    .tab-btn.locked::after { content: "🔒"; font-size: 0.62rem; }
+    .tab-btn.completed:not(.active) { color: var(--ok); }
 
     .stack-wrap { position: relative; }
     .stack-shadow-1, .stack-shadow-2 {
@@ -396,10 +400,49 @@
     let remoteSummary = null;
     let remoteGender = null;
 
+    function getUnansweredInSection(sec) {
+      return questions.filter(q => q.sec === sec && !answers[q.key]);
+    }
+
+    function isSectionComplete(sec) {
+      return getUnansweredInSection(sec).length === 0;
+    }
+
+    function getFirstUnansweredBeforeSection(targetSec) {
+      for (let s = 0; s < targetSec; s++) {
+        const missing = getUnansweredInSection(s);
+        if (missing.length > 0) {
+          return { sec: s, question: missing[0], count: missing.length };
+        }
+      }
+      return null;
+    }
+
+    function getSectionLetter(sec) {
+      return ["A", "B", "C", "D", "E"][sec] || "";
+    }
+
+    function updateTabLocks() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.dataset.sec === "summary") return;
+        const sec = Number(btn.dataset.sec);
+        const blocker = getFirstUnansweredBeforeSection(sec);
+        const completed = isSectionComplete(sec);
+        btn.classList.toggle("locked", Boolean(blocker));
+        btn.classList.toggle("completed", completed);
+        btn.title = blocker
+          ? `Lengkapkan Section ${getSectionLetter(blocker.sec)} terlebih dahulu (${blocker.count} soalan tinggal)`
+          : completed
+          ? `Section ${getSectionLetter(sec)} telah lengkap`
+          : `Section ${getSectionLetter(sec)}`;
+      });
+    }
+
     function setActiveTab(secValue) {
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", String(btn.dataset.sec) === String(secValue));
       });
+      updateTabLocks();
     }
 
     function renderQuestion() {
@@ -437,8 +480,20 @@
           answers[q.key] = value;
           renderQuestion();
           updateStats();
+
           if (currentIndex < questions.length - 1) {
-            setTimeout(() => { if (!isSummaryTab) { currentIndex++; renderQuestion(); } }, 170);
+            setTimeout(() => {
+              if (isSummaryTab) return;
+              const nextQ = questions[currentIndex + 1];
+              if (nextQ.sec !== q.sec && !isSectionComplete(q.sec)) {
+                const missing = getUnansweredInSection(q.sec)[0];
+                currentIndex = questions.findIndex(item => item.key === missing.key);
+                renderQuestion();
+              } else {
+                currentIndex++;
+                renderQuestion();
+              }
+            }, 170);
           }
         });
         list.appendChild(row);
@@ -546,11 +601,29 @@
       document.getElementById("answeredStat").textContent = `${count}/${questions.length} dijawab`;
       const likertVals = Object.entries(answers).filter(([k]) => /^[BCDE]\d+_/.test(k)).map(([, v]) => Number(v));
       document.getElementById("meanStat").textContent = likertVals.length ? `Purata: ${(likertVals.reduce((a, b) => a + b, 0) / likertVals.length).toFixed(2)}` : "Purata: -";
+      updateTabLocks();
     }
 
     function stepQuestion(delta) {
       const next = currentIndex + delta;
-      if (next >= 0 && next < questions.length) { currentIndex = next; renderQuestion(); }
+      if (next < 0 || next >= questions.length) return;
+
+      if (delta > 0) {
+        const currentSec = questions[currentIndex].sec;
+        const nextSec = questions[next].sec;
+        if (nextSec > currentSec) {
+          const missing = getUnansweredInSection(currentSec);
+          if (missing.length > 0) {
+            alert(`Sila lengkapkan semua soalan dalam Section ${getSectionLetter(currentSec)} terlebih dahulu (${missing.length} soalan belum dijawab, contoh: ${missing[0].key}).`);
+            currentIndex = questions.findIndex(q => q.key === missing[0].key);
+            renderQuestion();
+            return;
+          }
+        }
+      }
+
+      currentIndex = next;
+      renderQuestion();
     }
 
     function jumpToFirstUnanswered() {
@@ -562,6 +635,13 @@
       btn.addEventListener("click", () => {
         if (btn.dataset.sec === "summary") { renderSummaryTab(); return; }
         const sec = Number(btn.dataset.sec);
+        const blocker = getFirstUnansweredBeforeSection(sec);
+        if (blocker) {
+          alert(`Sila lengkapkan semua soalan dalam Section ${getSectionLetter(blocker.sec)} terlebih dahulu sebelum beralih ke Section ${getSectionLetter(sec)} (${blocker.count} soalan belum dijawab).`);
+          currentIndex = questions.findIndex(q => q.key === blocker.question.key);
+          renderQuestion();
+          return;
+        }
         const idx = questions.findIndex(q => q.sec === sec);
         if (idx !== -1) { currentIndex = idx; renderQuestion(); }
       });
