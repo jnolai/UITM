@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Borang Soal Selidik Interaktif | Kajian Sistem Digital</title>
+  <title>Borang Soal Selidik Interaktif | Kajian Sistem Digital (UiTM)</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -14,6 +14,8 @@
       --text: #f8fafc;
       --muted: #cbd5e1;
       --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -40,8 +42,37 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
 
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+
+    .api-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--danger); }
 
     .progress-wrap {
       background: rgba(255, 255, 255, 0.1);
@@ -59,9 +90,9 @@
     .step-indicator {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .step { display: none; animation: fadeIn 0.3s ease; }
@@ -73,14 +104,14 @@
 
     h2 { font-size: 1.15rem; margin: 0 0 16px; color: #93c5fd; }
 
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 15px; }
     label.q-label { display: block; font-size: 0.92rem; margin-bottom: 6px; font-weight: 500; }
-    select, input[type="text"] {
+    select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.78);
       color: var(--text);
       font-size: 0.92rem;
     }
@@ -98,22 +129,15 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
     }
-    .likert-btn {
-      position: relative;
-      cursor: pointer;
-    }
-    .likert-btn input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
+    .likert-btn { position: relative; cursor: pointer; }
+    .likert-btn input { position: absolute; opacity: 0; pointer-events: none; }
     .likert-btn span {
       display: block;
       text-align: center;
       padding: 8px 4px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       font-size: 0.85rem;
       transition: all 0.2s;
     }
@@ -148,17 +172,10 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .btn-prev {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-    }
-    .btn-next, .btn-submit {
-      background: var(--primary);
-      color: #fff;
-      margin-left: auto;
-    }
-    .btn-submit { background: var(--success); }
-    button:hover { opacity: 0.9; }
+    .btn-prev { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .btn-next { background: var(--primary); color: #fff; margin-left: auto; }
+    .btn-submit { background: var(--success); color: #fff; margin-left: auto; }
+    button:hover { opacity: 0.92; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .status-box {
@@ -171,12 +188,18 @@
 </head>
 <body>
   <div class="container">
-    <h1>Borang Soal Selidik Interaktif</h1>
-    <p class="subtitle">Data akan disimpan terus ke Google Sheet (<code>Data_Responden</code>)</p>
+    <div class="top-bar">
+      <h1>Borang Soal Selidik Interaktif</h1>
+      <div class="api-badge" id="apiBadge">
+        <span class="dot" id="apiDot"></span>
+        <span id="apiText">Menyemak Web App...</span>
+      </div>
+    </div>
+    <p class="subtitle">Data dihantar ke Google Sheet <strong>UITM</strong> (tab <code>Data_Responden</code>, A–BD).</p>
 
     <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
     <div class="step-indicator">
-      <span>Bahagian A: Demografi</span>
+      <span id="sectionLabel">Bahagian A: Demografi</span>
       <span id="stepText">Langkah 1 / 5</span>
     </div>
 
@@ -303,7 +326,7 @@
         </div>
       </div>
 
-      <!-- BAHAGIAN B-E dijana secara automatik oleh JavaScript -->
+      <!-- BAHAGIAN B–E -->
       <div class="step" id="stepB" data-title="Bahagian B: Kesediaan (Readiness)"></div>
       <div class="step" id="stepC" data-title="Bahagian C: Kualiti Sistem (Quality)"></div>
       <div class="step" id="stepD" data-title="Bahagian D: Infrastruktur (Infra)"></div>
@@ -318,14 +341,13 @@
 
     <div class="status-box" id="statusBox">
       <h2>Terima kasih!</h2>
-      <p id="statusMsg">Maklum balas anda telah berjaya disimpan ke Google Sheet.</p>
+      <p id="statusMsg">Maklum balas anda telah dihantar ke Web App Google Sheet.</p>
       <button type="button" class="btn-next" onclick="location.reload()">Isi Semula</button>
     </div>
   </div>
 
   <script>
-    // Gantikan dengan URL Web App baharu jika anda re-deploy Code.gs
-    const SCRIPT_URL = "https://script.google.com/a/macros/student.uitm.edu.my/s/AKfycbz07yqiaTItJkt7okRbqoszYP5ZX_bVCYlTQf9crnZXKwXogARgW1tqj9B3dd1MpdKw/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxdIQgpwLr4ZhNGviayV4vtWe0mJOsFALMjuKzasJIJdMYq4EgNTERLsX_F7pSY1SCGKA/exec";
 
     const sections = {
       stepB: {
@@ -394,7 +416,6 @@
       }
     };
 
-    // Jana soalan Likert secara dinamik
     Object.keys(sections).forEach(stepId => {
       const container = document.getElementById(stepId);
       const sec = sections[stepId];
@@ -422,9 +443,25 @@
       container.innerHTML = html;
     });
 
+    async function checkApiHealth() {
+      const dot = document.getElementById("apiDot");
+      const text = document.getElementById("apiText");
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=status`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        dot.className = "dot ok";
+        text.textContent = json.totalRows != null ? `Web App Aktif (${json.totalRows} baris)` : "Web App Aktif";
+      } catch (e) {
+        dot.className = "dot err";
+        text.textContent = "Semak akses Web App (GET)";
+      }
+    }
+
     let currentStep = 0;
     const steps = document.querySelectorAll(".step");
     const progressBar = document.getElementById("progressBar");
+    const sectionLabel = document.getElementById("sectionLabel");
     const stepText = document.getElementById("stepText");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
@@ -433,6 +470,7 @@
     function updateUI() {
       steps.forEach((s, i) => s.classList.toggle("active", i === currentStep));
       progressBar.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
+      sectionLabel.textContent = steps[currentStep].dataset.title;
       stepText.textContent = `Langkah ${currentStep + 1} / ${steps.length}`;
       prevBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
       nextBtn.style.display = currentStep === steps.length - 1 ? "none" : "inline-block";
@@ -478,16 +516,17 @@
       formData.forEach((value, key) => { payload[key] = value; });
 
       try {
-        await fetch(SCRIPT_URL, {
+        await fetch(WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
         this.style.display = "none";
         document.getElementById("statusBox").style.display = "block";
         progressBar.style.width = "100%";
+        checkApiHealth();
       } catch (err) {
         alert("Ralat semasa menghantar data: " + err.message);
         submitBtn.disabled = false;
@@ -496,6 +535,7 @@
     });
 
     updateUI();
+    checkApiHealth();
   </script>
 </body>
 </html>
