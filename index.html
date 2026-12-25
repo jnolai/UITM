@@ -40,198 +40,91 @@
         max(12px, env(safe-area-inset-left));
     }
 
-    .phone-frame {
-      width: 100%;
-      max-width: var(--frame-max);
-      padding: 4px 0 24px;
-      transition: max-width 0.25s ease;
-    }
+    .phone-frame { width: 100%; max-width: var(--frame-max); padding: 4px 0 24px; transition: max-width 0.25s ease; }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 2px 14px;
-    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px 14px; }
     .icon-btn {
-      width: clamp(36px, 8vw, 42px);
-      height: clamp(36px, 8vw, 42px);
-      border: none;
-      background: rgba(255, 255, 255, 0.55);
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      color: var(--accent);
-      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-      flex-shrink: 0;
+      width: clamp(36px, 8vw, 42px); height: clamp(36px, 8vw, 42px);
+      border: none; background: rgba(255, 255, 255, 0.55); border-radius: 12px;
+      display: grid; place-items: center; cursor: pointer; color: var(--accent);
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem); flex-shrink: 0;
       transition: background 0.18s ease, transform 0.15s ease;
     }
     .icon-btn:hover { background: #ffffff; }
     .icon-btn:active { transform: scale(0.95); }
     .top-title {
-      flex: 1;
-      font-size: clamp(0.76rem, 1.75vw, 0.96rem);
-      line-height: 1.38;
-      font-weight: 700;
-      color: #4f739a;
-      letter-spacing: 0.2px;
-      text-align: center;
-      text-transform: uppercase;
+      flex: 1; font-size: clamp(0.76rem, 1.75vw, 0.96rem); line-height: 1.38;
+      font-weight: 700; color: #4f739a; letter-spacing: 0.2px;
+      text-align: center; text-transform: uppercase;
     }
 
     .tabs-wrap {
-      background: #dce5f1;
-      border-radius: 999px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(3px, 1vw, 5px);
-      margin-bottom: clamp(14px, 3vw, 22px);
+      background: #dce5f1; border-radius: 999px; padding: 5px;
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(3px, 1vw, 5px); margin-bottom: clamp(14px, 3vw, 22px);
     }
     .tab-btn {
-      border: none;
-      background: transparent;
-      color: #6b7d94;
-      font-size: clamp(0.7rem, 1.8vw, 0.86rem);
-      font-weight: 600;
-      padding: clamp(8px, 1.8vw, 10px) 6px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      min-height: 36px;
+      border: none; background: transparent; color: #6b7d94;
+      font-size: clamp(0.7rem, 1.8vw, 0.86rem); font-weight: 600;
+      padding: clamp(8px, 1.8vw, 10px) 6px; border-radius: 999px;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap; min-height: 36px;
     }
-    .tab-btn.active {
-      background: #ffffff;
-      color: #4a6d92;
-      box-shadow: 0 6px 16px rgba(71, 102, 138, 0.16);
-    }
+    .tab-btn.active { background: #ffffff; color: #4a6d92; box-shadow: 0 6px 16px rgba(71, 102, 138, 0.16); }
 
     .stack-wrap { position: relative; }
     .stack-shadow-1, .stack-shadow-2 {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: var(--radius-card);
-      background: rgba(255, 255, 255, 0.52);
-      pointer-events: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+      border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.52); pointer-events: none;
     }
     .stack-shadow-1 { width: 92%; height: 24px; bottom: -10px; z-index: 0; }
     .stack-shadow-2 { width: 84%; height: 20px; bottom: -20px; background: rgba(255, 255, 255, 0.28); z-index: -1; }
 
     .card {
-      position: relative;
-      z-index: 1;
-      background: var(--surface);
-      border-radius: var(--radius-card);
-      padding: var(--pad-card);
+      position: relative; z-index: 1; background: var(--surface);
+      border-radius: var(--radius-card); padding: var(--pad-card);
       box-shadow: 0 18px 36px rgba(68, 97, 132, 0.12);
     }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: clamp(12px, 2.5vw, 18px);
-    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: clamp(12px, 2.5vw, 18px); }
     .author { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .avatar {
-      width: clamp(36px, 7vw, 44px);
-      height: clamp(36px, 7vw, 44px);
-      border-radius: 50%;
-      background: #eef2f7;
-      color: #9aa7b8;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.92rem;
-      flex-shrink: 0;
+      width: clamp(36px, 7vw, 44px); height: clamp(36px, 7vw, 44px); border-radius: 50%;
+      background: #eef2f7; color: #9aa7b8; display: grid; place-items: center;
+      font-weight: 700; font-size: 0.92rem; flex-shrink: 0;
     }
     .author-name { font-size: clamp(0.86rem, 2vw, 0.98rem); font-weight: 700; color: #5b7fa6; }
     .author-meta { font-size: 0.76rem; color: var(--muted); }
 
     .head-actions { display: flex; align-items: center; gap: 8px; }
     .action-icon {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-size: 1.15rem;
-      color: #6b84a3;
-      padding: 6px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
+      border: none; background: transparent; cursor: pointer; font-size: 1.15rem;
+      color: #6b84a3; padding: 6px; border-radius: 8px; display: grid; place-items: center;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .action-icon:hover { background: var(--surface-soft); }
     .action-icon.liked { color: var(--heart); }
 
-    @keyframes syncSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    @keyframes syncSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .action-icon.syncing { color: var(--accent-dark); animation: syncSpin 0.85s linear infinite; }
 
-    .q-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: clamp(12px, 2.5vw, 18px);
-    }
+    .q-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: clamp(12px, 2.5vw, 18px); }
     .q-title { margin: 0; font-size: clamp(0.98rem, 2.3vw, 1.15rem); line-height: 1.48; font-weight: 600; color: #2b3544; flex: 1; }
-    .q-counter {
-      font-size: 0.78rem;
-      color: #6b84a3;
-      background: var(--surface-soft);
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
+    .q-counter { font-size: 0.78rem; color: #6b84a3; background: var(--surface-soft); padding: 5px 10px; border-radius: 999px; white-space: nowrap; font-weight: 600; flex-shrink: 0; }
 
     .options-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .option-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: clamp(12px, 2vw, 14px) 16px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      color: #64748b;
-      font-size: clamp(0.88rem, 1.9vw, 0.95rem);
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      border: 1px solid transparent;
-      min-height: 48px;
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: clamp(12px, 2vw, 14px) 16px; border-radius: 14px;
+      background: var(--surface-soft); color: #64748b;
+      font-size: clamp(0.88rem, 1.9vw, 0.95rem); font-weight: 500;
+      cursor: pointer; transition: all 0.18s ease; border: 1px solid transparent; min-height: 48px;
     }
     .option-item input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-ring {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid #9aa8ba;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #9aa8ba;
+      display: grid; place-items: center; flex-shrink: 0; transition: all 0.18s ease;
     }
-    .radio-ring::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ffffff;
-      transform: scale(0);
-      transition: transform 0.18s ease;
-    }
+    .radio-ring::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; transform: scale(0); transition: transform 0.18s ease; }
     .option-item.selected { background: var(--accent); color: #ffffff; box-shadow: 0 8px 18px rgba(94, 132, 172, 0.28); }
     .option-item.selected .radio-ring { border-color: #ffffff; }
     .option-item.selected .radio-ring::after { transform: scale(1); }
@@ -366,7 +259,7 @@
 
         <div class="meta-footer">
           <div class="stats-row">
-            <span id="answeredStat">0 dijawab</span>
+            <span id="answeredStat">0/50 dijawab</span>
             <span id="rowsStat">0 rekod</span>
             <span id="meanStat">Purata: -</span>
           </div>
@@ -417,64 +310,65 @@
     ];
 
     const questions = [
+      // SECTION A (Cols C - L)
       { key: "A1_Gender", sec: 0, secLabel: "Section A · Demographic Profile", text: "A1. Gender", options: ["Male", "Female"] },
       { key: "A2_Age", sec: 0, secLabel: "Section A · Demographic Profile", text: "A2. Age", options: ["20-29 years old", "30-39 years old", "40-49 years old", "Above 50 years old"] },
-      { key: "A3_Marital_Status", sec: 0, secLabel: "Section A · Demographic Profile", text: "A3. Marital Status", options: ["Married", "Divorce", "Single Parent", "Widowed"] },
-      { key: "A4_Number_of_Children", sec: 0, secLabel: "Section A · Demographic Profile", text: "A4. Number of Children", options: ["1 Child", "2 Child", "3 Child", "4 Child"] },
-      { key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Section A · Demographic Profile", text: "A5. Age of Youngest Child", options: ["Below 1 year", "1–2 years", "3–4 years", "5–6 years", "7 years and above"] },
+      { key: "A3_Marital_Status", sec: 0, secLabel: "Section A · Demographic Profile", text: "A3. Marital Status", options: ["Single", "Married", "Divorce", "Single Parent", "Widowed"] },
+      { key: "A4_Number_of_Children", sec: 0, secLabel: "Section A · Demographic Profile", text: "A4. Number of Children", options: ["0 Child", "1 Child", "2 Child", "3 Child", "4 Child", "5 or more"] },
+      { key: "A5_Age_Youngest_Child", sec: 0, secLabel: "Section A · Demographic Profile", text: "A5. Age of Youngest Child", options: ["Below 1 year", "1-2 years", "3-4 years", "5-6 years", "7 years and above", "Not Applicable"] },
       { key: "A6_Department", sec: 0, secLabel: "Section A · Demographic Profile", text: "A6. Department or Unit", options: ["Finance Department", "Enforcement Department", "Administrative Department", "Property Department", "Health Department", "Licensing Department", "Others"] },
       { key: "A7_Profession_Category", sec: 0, secLabel: "Section A · Demographic Profile", text: "A7. Profession Category?", options: ["Staff", "Officer", "Finance Officer", "Information Technology Officer", "Manager", "Supervisor", "Accountant"] },
-      { key: "A8_Work_Schedule", sec: 0, secLabel: "Section A · Demographic Profile", text: "A8. Work Schedule?", options: ["Normal Office Hours", "Shift Duty ( Morning / Evening / Night )", "Irregular Working Hours (Waktu Kerja Anjal)"] },
-      { key: "A9_Years_of_Service", sec: 0, secLabel: "Section A · Demographic Profile", text: "A9. Years of Service?", options: ["Less than 1 year", "1–5 years", "6–10 years", "11–15 years", "More than 15 years"] },
+      { key: "A8_Work_Schedule", sec: 0, secLabel: "Section A · Demographic Profile", text: "A8. Work Schedule?", options: ["Normal Office Hours", "Shift Duty (Morning / Evening / Night)", "Irregular Working Hours (Waktu Kerja Anjal)"] },
+      { key: "A9_Years_of_Service", sec: 0, secLabel: "Section A · Demographic Profile", text: "A9. Years of Service?", options: ["Less than 1 year", "1-5 years", "6-10 years", "11-15 years", "More than 15 years"] },
       { key: "A10_Use_of_Workplace", sec: 0, secLabel: "Section A · Demographic Profile", text: "A10. Use of workplace?", options: ["Currently Using", "Used Before", "Planning To Use", "Not Using but Affected by Workplace"] },
-      ...[
-        "I am ready to use DCoS fully to replace manual methods.",
-        "The transition to digital systems does not cause stress to me.",
-        "I am committed to following all electronic procedures in DCoS.",
-        "I am confident that digital systems are more efficient than physical record methods.",
-        "I easily adapt to technological changes in the office.",
-        "I actively use digital financial modules in my daily tasks.",
-        "I can easily access DCoS whenever needed to perform my daily work tasks.",
-        "I have sufficient knowledge and skills to use DCoS effectively.",
-        "I am willing to learn new functions or modules introduced in DCoS.",
-        "I am confident in using DCoS effectively even when system changes or upgrades are introduced."
-      ].map((qText, i) => ({ key: `B${i + 1}`, sec: 1, secLabel: "Section B · System Readiness", text: `B${i + 1}. ${qText}`, options: likertOptions })),
-      ...[
-        "The DCoS interface is user-friendly and easy to navigate.",
-        "DCoS provides a rapid response when processing transactions.",
-        "DCoS operates stably without frequent technical disruptions.",
-        "Financial information generated by DCoS is always accurate.",
-        "Integration between modules in DCoS works very well.",
-        "DCoS rarely experiences latency during peak hours.",
-        "DCoS maintains consistent system performance during routine financial operations.",
-        "DCoS provides reliable security features to protect financial records.",
-        "Financial reports and records in DCoS can be retrieved quickly when needed.",
-        "Overall, DCoS demonstrates high technical quality in supporting financial operations."
-      ].map((qText, i) => ({ key: `C${i + 1}`, sec: 2, secLabel: "Section C · System Quality", text: `C${i + 1}. ${qText}`, options: likertOptions })),
-      ...[
-        "The computer provided is suitable for running DCoS applications.",
-        "The internet connection in the office is always stable and fast.",
-        "The number of computer terminals in my department is sufficient for all staff.",
-        "Support hardware such as printers and scanners are always in good condition.",
-        "Existing workplace infrastructure supports system access without interruptions.",
-        "DCoS access is reliable at my workplace.",
-        "Network connectivity supports smooth DCoS operations.",
-        "The workplace network supports efficient financial transactions.",
-        "The technical infrastructure ensures consistent access to DCoS financial services.",
-        "Overall, the quality of the workplace technical infrastructure effectively supports my daily work using DCoS."
-      ].map((qText, i) => ({ key: `D${i + 1}`, sec: 3, secLabel: "Section D · Technical Infrastructure", text: `D${i + 1}. ${qText}`, options: likertOptions })),
-      ...[
-        "Using DCoS allows me to complete tasks in a shorter time.",
-        "I can reduce data entry errors through DCoS.",
-        "DCoS helps me complete my financial tasks more efficiently.",
-        "DCoS increases the number of transactions I can process in a day.",
-        "DCoS helps me reduce my reliance on manual processes.",
-        "I can achieve annual work performance targets more easily with DCoS.",
-        "DCoS improves my accuracy in handling financial records and transactions.",
-        "I am able to manage higher workloads more effectively with the support of DCoS.",
-        "Overall, the quality of my work output has increased with the use of DCoS.",
-        "DCoS reduces delays in completing routine financial workflows."
-      ].map((qText, i) => ({ key: `E${i + 1}`, sec: 4, secLabel: "Section E · Work Efficiency", text: `E${i + 1}. ${qText}`, options: likertOptions }))
+
+      // SECTION B (Cols M - V)
+      { key: "B1_Replace_Manual", sec: 1, secLabel: "Section B · System Readiness", text: "B1. I am ready to use DCoS fully to replace manual methods.", options: likertOptions },
+      { key: "B2_No_Transition_Stress", sec: 1, secLabel: "Section B · System Readiness", text: "B2. The transition to digital systems does not cause stress to me.", options: likertOptions },
+      { key: "B3_Committed_Procedures", sec: 1, secLabel: "Section B · System Readiness", text: "B3. I am committed to following all electronic procedures in DCoS.", options: likertOptions },
+      { key: "B4_Digital_More_Efficient", sec: 1, secLabel: "Section B · System Readiness", text: "B4. I am confident that digital systems are more efficient than physical record methods.", options: likertOptions },
+      { key: "B5_Adapt_Tech_Changes", sec: 1, secLabel: "Section B · System Readiness", text: "B5. I easily adapt to technological changes in the office.", options: likertOptions },
+      { key: "B6_Actively_Use_Modules", sec: 1, secLabel: "Section B · System Readiness", text: "B6. I actively use digital financial modules in my daily tasks.", options: likertOptions },
+      { key: "B7_Easy_Access", sec: 1, secLabel: "Section B · System Readiness", text: "B7. I can easily access DCoS whenever needed to perform my daily work tasks.", options: likertOptions },
+      { key: "B8_Sufficient_Skills", sec: 1, secLabel: "Section B · System Readiness", text: "B8. I have sufficient knowledge and skills to use DCoS effectively.", options: likertOptions },
+      { key: "B9_Willing_Learn_New", sec: 1, secLabel: "Section B · System Readiness", text: "B9. I am willing to learn new functions or modules introduced in DCoS.", options: likertOptions },
+      { key: "B10_Confident_Upgrades", sec: 1, secLabel: "Section B · System Readiness", text: "B10. I am confident in using DCoS effectively even when system changes or upgrades are introduced.", options: likertOptions },
+
+      // SECTION C (Cols W - AF)
+      { key: "C1_User_Friendly_UI", sec: 2, secLabel: "Section C · System Quality", text: "C1. The DCoS interface is user-friendly and easy to navigate.", options: likertOptions },
+      { key: "C2_Rapid_Response", sec: 2, secLabel: "Section C · System Quality", text: "C2. DCoS provides a rapid response when processing transactions.", options: likertOptions },
+      { key: "C3_Stable_Operation", sec: 2, secLabel: "Section C · System Quality", text: "C3. DCoS operates stably without frequent technical disruptions.", options: likertOptions },
+      { key: "C4_Accurate_Info", sec: 2, secLabel: "Section C · System Quality", text: "C4. Financial information generated by DCoS is always accurate.", options: likertOptions },
+      { key: "C5_Module_Integration", sec: 2, secLabel: "Section C · System Quality", text: "C5. Integration between modules in DCoS works very well.", options: likertOptions },
+      { key: "C6_Low_Latency_Peak", sec: 2, secLabel: "Section C · System Quality", text: "C6. DCoS rarely experiences latency during peak hours.", options: likertOptions },
+      { key: "C7_Consistent_Performance", sec: 2, secLabel: "Section C · System Quality", text: "C7. DCoS maintains consistent system performance during routine financial operations.", options: likertOptions },
+      { key: "C8_Reliable_Security", sec: 2, secLabel: "Section C · System Quality", text: "C8. DCoS provides reliable security features to protect financial records.", options: likertOptions },
+      { key: "C9_Quick_Retrieval", sec: 2, secLabel: "Section C · System Quality", text: "C9. Financial reports and records in DCoS can be retrieved quickly when needed.", options: likertOptions },
+      { key: "C10_High_Tech_Quality", sec: 2, secLabel: "Section C · System Quality", text: "C10. Overall, DCoS demonstrates high technical quality in supporting financial operations.", options: likertOptions },
+
+      // SECTION D (Cols AG - AP)
+      { key: "D1_Suitable_PC", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D1. The computer provided is suitable for running DCoS applications.", options: likertOptions },
+      { key: "D2_Stable_Internet", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D2. The internet connection in the office is always stable and fast.", options: likertOptions },
+      { key: "D3_Sufficient_Terminals", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D3. The number of computer terminals in my department is sufficient for all staff.", options: likertOptions },
+      { key: "D4_Hardware_Condition", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D4. Support hardware such as printers and scanners are always in good condition.", options: likertOptions },
+      { key: "D5_No_Interruptions", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D5. Existing workplace infrastructure supports system access without interruptions.", options: likertOptions },
+      { key: "D6_Reliable_Access", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D6. DCoS access is reliable at my workplace.", options: likertOptions },
+      { key: "D7_Smooth_Network", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D7. Network connectivity supports smooth DCoS operations.", options: likertOptions },
+      { key: "D8_Efficient_Transactions", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D8. The workplace network supports efficient financial transactions.", options: likertOptions },
+      { key: "D9_Consistent_Services", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D9. The technical infrastructure ensures consistent access to DCoS financial services.", options: likertOptions },
+      { key: "D10_Overall_Infra_Support", sec: 3, secLabel: "Section D · Technical Infrastructure", text: "D10. Overall, the quality of the workplace technical infrastructure effectively supports my daily work using DCoS.", options: likertOptions },
+
+      // SECTION E (Cols AQ - AZ)
+      { key: "E1_Shorter_Time", sec: 4, secLabel: "Section E · Work Efficiency", text: "E1. Using DCoS allows me to complete tasks in a shorter time.", options: likertOptions },
+      { key: "E2_Reduce_Errors", sec: 4, secLabel: "Section E · Work Efficiency", text: "E2. I can reduce data entry errors through DCoS.", options: likertOptions },
+      { key: "E3_Complete_Efficiently", sec: 4, secLabel: "Section E · Work Efficiency", text: "E3. DCoS helps me complete my financial tasks more efficiently.", options: likertOptions },
+      { key: "E4_More_Transactions", sec: 4, secLabel: "Section E · Work Efficiency", text: "E4. DCoS increases the number of transactions I can process in a day.", options: likertOptions },
+      { key: "E5_Reduce_Manual_Reliance", sec: 4, secLabel: "Section E · Work Efficiency", text: "E5. DCoS helps me reduce my reliance on manual processes.", options: likertOptions },
+      { key: "E6_Achieve_KPI", sec: 4, secLabel: "Section E · Work Efficiency", text: "E6. I can achieve annual work performance targets more easily with DCoS.", options: likertOptions },
+      { key: "E7_Improve_Accuracy", sec: 4, secLabel: "Section E · Work Efficiency", text: "E7. DCoS improves my accuracy in handling financial records and transactions.", options: likertOptions },
+      { key: "E8_Manage_Workloads", sec: 4, secLabel: "Section E · Work Efficiency", text: "E8. I am able to manage higher workloads more effectively with the support of DCoS.", options: likertOptions },
+      { key: "E9_Higher_Output_Quality", sec: 4, secLabel: "Section E · Work Efficiency", text: "E9. Overall, the quality of my work output has increased with the use of DCoS.", options: likertOptions },
+      { key: "E10_Reduce_Delays", sec: 4, secLabel: "Section E · Work Efficiency", text: "E10. DCoS reduces delays in completing routine financial workflows.", options: likertOptions }
     ];
 
     const sectionMeta = [
@@ -562,7 +456,7 @@
             items: entries.slice(0, 3).map(([label, val]) => ({ label, valueText: `${val} jawapan`, pct: Math.round((val / maxVal) * 100) }))
           };
         }
-        const scored = secQuestions.map(q => ({ key: q.key, label: q.text, score: answers[q.key] ? Number(answers[q.key]) : null })).filter(x => x.score !== null);
+        const scored = secQuestions.map(q => ({ key: q.key, label: q.key, score: answers[q.key] ? Number(answers[q.key]) : null })).filter(x => x.score !== null);
         scored.sort((a, b) => b.score - a.score);
         const avg = scored.length ? (scored.reduce((acc, x) => acc + x.score, 0) / scored.length).toFixed(2) : null;
         return {
@@ -610,7 +504,7 @@
     function updateStats() {
       const count = Object.keys(answers).length;
       document.getElementById("answeredStat").textContent = `${count}/${questions.length} dijawab`;
-      const likertVals = Object.entries(answers).filter(([k]) => /^[BCDE]\d+$/.test(k)).map(([, v]) => Number(v));
+      const likertVals = Object.entries(answers).filter(([k]) => /^[BCDE]\d+_/.test(k)).map(([, v]) => Number(v));
       document.getElementById("meanStat").textContent = likertVals.length ? `Purata: ${(likertVals.reduce((a, b) => a + b, 0) / likertVals.length).toFixed(2)}` : "Purata: -";
     }
 
@@ -650,29 +544,19 @@
 
         const timer = setTimeout(() => {
           if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error("Timeout JSONP"));
+          settled = true; cleanup(); reject(new Error("Timeout JSONP"));
         }, timeoutMs);
 
-        function cleanup() {
-          clearTimeout(timer);
-          delete window[cbName];
-          script.remove();
-        }
+        function cleanup() { clearTimeout(timer); delete window[cbName]; script.remove(); }
 
         window[cbName] = (data) => {
           if (settled) return;
-          settled = true;
-          cleanup();
-          resolve(data);
+          settled = true; cleanup(); resolve(data);
         };
 
         script.onerror = () => {
           if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error("Akses JSONP disekat"));
+          settled = true; cleanup(); reject(new Error("Akses JSONP disekat"));
         };
 
         script.src = `${url}${sep}action=status&callback=${cbName}&_=${Date.now()}`;
@@ -723,8 +607,7 @@
 
     async function syncStatus() {
       const btn = document.getElementById("syncBtn");
-      btn.disabled = true;
-      btn.classList.add("syncing");
+      btn.disabled = true; btn.classList.add("syncing");
       await checkApiHealth();
       if (isSummaryTab) renderSummaryTab();
       setTimeout(() => { btn.classList.remove("syncing"); btn.disabled = false; }, 450);
@@ -740,8 +623,7 @@
       }
 
       const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "Menghantar...";
+      btn.disabled = true; btn.textContent = "Menghantar...";
 
       try {
         await fetch(WEB_APP_URL, {
@@ -754,11 +636,10 @@
         document.getElementById("summaryArea").style.display = "none";
         document.getElementById("bottomBar").style.display = "none";
         document.getElementById("doneBox").style.display = "block";
-        setTimeout(() => checkApiHealth(), 800);
+        setTimeout(() => checkApiHealth(), 900);
       } catch (err) {
         alert("Ralat penghantaran: " + err.message);
-        btn.disabled = false;
-        btn.textContent = "Hantar";
+        btn.disabled = false; btn.textContent = "Hantar";
       }
     }
 
