@@ -37,9 +37,21 @@
       padding:
         max(14px, env(safe-area-inset-top))
         max(12px, env(safe-area-inset-right))
-        calc(96px + env(safe-area-inset-bottom))
+        calc(108px + env(safe-area-inset-bottom))
         max(12px, env(safe-area-inset-left));
       overflow-x: hidden;
+    }
+
+    .app-shell {
+      transition: filter 0.32s ease, transform 0.32s ease, opacity 0.32s ease;
+    }
+
+    .app-shell.blurred {
+      filter: blur(11px) saturate(0.8);
+      transform: scale(0.985);
+      opacity: 0.72;
+      pointer-events: none;
+      user-select: none;
     }
 
     .container {
@@ -137,7 +149,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Stepper: horizontal scroll on narrow mobile, 5-col grid on tablet/desktop */
     .stepper {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -295,44 +306,97 @@
     .status-box.err { display: block; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); }
     .status-box.info { display: block; background: rgba(58, 134, 255, 0.18); border: 1px solid rgba(58, 134, 255, 0.45); }
 
-    footer.brand-footer {
+    footer.researcher-footer {
       position: fixed;
       right: max(12px, env(safe-area-inset-right));
-      bottom: max(12px, env(safe-area-inset-bottom));
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: rgba(11, 19, 43, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      bottom: max(10px, env(safe-area-inset-bottom));
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      line-height: 1.38;
+      text-align: right;
+      color: var(--muted);
+      background: rgba(11, 19, 43, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(10px);
       z-index: 30;
+      max-width: min(320px, calc(100vw - 24px));
+    }
+
+    footer.researcher-footer strong {
+      color: var(--text);
+      font-weight: 600;
+      display: block;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(4, 10, 26, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 60;
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
 
     .modal-card {
       max-width: 540px;
       width: 100%;
       max-height: 85dvh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 24px;
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.28s ease;
     }
 
-    .modal-card h2 { font-size: 1.12rem; margin-bottom: 12px; }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card h2 { font-size: 1.15rem; margin-bottom: 10px; }
     .modal-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 8px; overflow-wrap: anywhere; }
 
-    /* Tablet (<= 900px) */
+    .submit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .submit-badge.ok {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .submit-badge.err {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .modal-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 900px) {
       .likert-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -342,7 +406,6 @@
       }
     }
 
-    /* Mobile (<= 640px) */
     @media (max-width: 640px) {
       .stepper {
         display: flex;
@@ -372,15 +435,21 @@
         width: 100%;
       }
       .nav-actions button.btn,
-      .action-group button.btn {
+      .action-group button.btn,
+      .modal-actions button.btn {
         width: 100%;
       }
       .meta-row .pill {
         white-space: normal;
       }
+      footer.researcher-footer {
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        max-width: none;
+        text-align: center;
+      }
     }
 
-    /* Large Desktop (>= 1280px) */
     @media (min-width: 1280px) {
       .container { max-width: 1080px; }
       .likert-grid .opt-label { justify-content: center; text-align: center; }
@@ -388,48 +457,68 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="glass">
-      <div class="top-bar">
-        <h1>THE EFFECTIVENESS OF ELECTRONIC FINANCIAL SYSTEMS TOWARDS WORK EFFICIENCY IN THE DBKL CORE SYSTEM (DCOS) AMONG STAFF AT DEWAN BANDARAYA KUALA LUMPUR</h1>
-        <button class="info-btn" id="openInfoBtn" title="Researcher Info" aria-label="Researcher Info">i</button>
-      </div>
-      <div class="meta-row">
-        <span class="pill" id="respondentCountBadge">Respondents: Syncing...</span>
-        <span class="pill" id="syncStatusBadge">Ready</span>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span id="progressText">0 / 50 completed</span>
-          <span id="progressPct">0%</span>
+  <div class="app-shell" id="appShell">
+    <div class="container">
+      <header class="glass">
+        <div class="top-bar">
+          <h1>THE EFFECTIVENESS OF ELECTRONIC FINANCIAL SYSTEMS TOWARDS WORK EFFICIENCY IN THE DBKL CORE SYSTEM (DCOS) AMONG STAFF AT DEWAN BANDARAYA KUALA LUMPUR</h1>
+          <button class="info-btn" id="openInfoBtn" title="Researcher Info" aria-label="Researcher Info">i</button>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
+        <div class="meta-row">
+          <span class="pill" id="respondentCountBadge">Respondents: Syncing...</span>
+          <span class="pill" id="syncStatusBadge">Ready</span>
         </div>
-      </div>
-    </header>
-
-    <nav class="stepper" id="stepper" aria-label="Survey Sections"></nav>
-
-    <main class="glass">
-      <div id="sectionHeader"></div>
-      <form id="surveyForm" novalidate>
-        <div id="questionsContainer"></div>
-        <div class="nav-actions">
-          <button type="button" class="btn" id="prevBtn">Previous Section</button>
-          <div class="action-group">
-            <button type="button" class="btn" id="downloadCsvBtn" style="display:none;">Download CSV</button>
-            <button type="button" class="btn btn-primary" id="nextBtn">Next Section</button>
-            <button type="submit" class="btn btn-primary" id="submitBtn" style="display:none;">Submit Survey</button>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progressText">0 / 50 completed</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
-        <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
-      </form>
-    </main>
+      </header>
+
+      <nav class="stepper" id="stepper" aria-label="Survey Sections"></nav>
+
+      <main class="glass">
+        <div id="sectionHeader"></div>
+        <form id="surveyForm" novalidate>
+          <div id="questionsContainer"></div>
+          <div class="nav-actions">
+            <button type="button" class="btn" id="prevBtn">Previous Section</button>
+            <div class="action-group">
+              <button type="button" class="btn" id="downloadCsvBtn" style="display:none;">Download CSV</button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Next Section</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn" style="display:none;">Submit Survey</button>
+            </div>
+          </div>
+          <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+        </form>
+      </main>
+    </div>
   </div>
 
-  <footer class="brand-footer">JnolAi</footer>
+  <footer class="researcher-footer" aria-label="Researcher Footer">
+    <strong>NUR QISTINA BINTI ABDUL HAMID</strong>
+    Bachelor of Administrative Science (Hons)<br />
+    Student ID : 2022988665
+  </footer>
 
+  <!-- Submit Notification Popup Modal -->
+  <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="glass modal-card">
+      <div class="submit-badge ok" id="submitBadge">Recorded</div>
+      <h2 id="submitModalTitle">Thank you! Your survey responses have been recorded.</h2>
+      <p id="submitModalDesc">Your feedback has been submitted successfully. Click Close to reset and start a new survey from the beginning.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modalCsvBtn" style="display:none;">Download CSV</button>
+        <button type="button" class="btn btn-primary" id="closeSubmitModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Researcher Info Modal -->
   <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="glass modal-card">
       <h2 id="modalTitle">Researcher &amp; Study Information</h2>
@@ -439,7 +528,7 @@
       <p><strong>Institution:</strong> Universiti Teknologi MARA (UiTM), Shah Alam</p>
       <p><strong>Contact:</strong> 011-23732731 | 2022988665@student.uitm.edu.my</p>
       <p><strong>Supervisor:</strong> DR. MOHD. RIZAM BIN MD. LADIN (iCEPS, UiTM)</p>
-      <div style="margin-top:16px; text-align:right;">
+      <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="closeInfoBtn">Close</button>
       </div>
     </div>
@@ -553,7 +642,9 @@
     const answers = {};
     let currentSectionIndex = 0;
     let lastSubmittedPayload = null;
+    let submitWasSuccess = false;
 
+    const appShell = document.getElementById("appShell");
     const stepperEl = document.getElementById("stepper");
     const sectionHeaderEl = document.getElementById("sectionHeader");
     const questionsContainerEl = document.getElementById("questionsContainer");
@@ -564,6 +655,47 @@
     const statusBox = document.getElementById("statusBox");
     const respondentCountBadge = document.getElementById("respondentCountBadge");
     const syncStatusBadge = document.getElementById("syncStatusBadge");
+
+    const submitModal = document.getElementById("submitModal");
+    const submitBadge = document.getElementById("submitBadge");
+    const submitModalTitle = document.getElementById("submitModalTitle");
+    const submitModalDesc = document.getElementById("submitModalDesc");
+    const modalCsvBtn = document.getElementById("modalCsvBtn");
+    const closeSubmitModalBtn = document.getElementById("closeSubmitModalBtn");
+
+    const infoModal = document.getElementById("infoModal");
+
+    function setBackdropBlur(active) {
+      appShell.classList.toggle("blurred", active);
+    }
+
+    function openSubmitPopup(isSuccess, title, desc) {
+      submitWasSuccess = isSuccess;
+      submitBadge.className = `submit-badge ${isSuccess ? "ok" : "err"}`;
+      submitBadge.textContent = isSuccess ? "Recorded" : "Submission Failed";
+      submitModalTitle.textContent = title;
+      submitModalDesc.textContent = desc;
+      modalCsvBtn.style.display = lastSubmittedPayload ? "inline-block" : "none";
+      setBackdropBlur(true);
+      submitModal.classList.add("open");
+    }
+
+    function closeSubmitPopupAndReset() {
+      submitModal.classList.remove("open");
+      setBackdropBlur(false);
+
+      if (submitWasSuccess) {
+        Object.keys(answers).forEach(k => delete answers[k]);
+        lastSubmittedPayload = null;
+        currentSectionIndex = 0;
+        statusBox.className = "status-box";
+        statusBox.textContent = "";
+        downloadCsvBtn.style.display = "none";
+        document.getElementById("surveyForm").reset();
+        renderCurrentSection();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
 
     function setStatus(type, msg) {
       statusBox.className = `status-box ${type}`;
@@ -744,20 +876,28 @@
           body: JSON.stringify(payload)
         });
 
-        setStatus("ok", "Thank you! Your survey responses have been recorded.");
         syncStatusBadge.textContent = "Saved";
         downloadCsvBtn.style.display = "inline-block";
         setTimeout(fetchRespondentCount, 1200);
+        openSubmitPopup(
+          true,
+          "Thank you! Your survey responses have been recorded.",
+          "Your responses have been submitted successfully. Click Close to return to Section A and start a fresh survey."
+        );
       } catch (err) {
-        setStatus("err", "Submission failed. You can still download your CSV backup.");
         syncStatusBadge.textContent = "Error";
         downloadCsvBtn.style.display = "inline-block";
+        openSubmitPopup(
+          false,
+          "Submission failed.",
+          "Unable to send your responses right now. You can download your CSV backup and try again."
+        );
       } finally {
         submitBtn.disabled = false;
       }
     });
 
-    downloadCsvBtn.addEventListener("click", () => {
+    function exportLastCsv() {
       if (!lastSubmittedPayload) return;
       const headers = ["Timestamp", ...ALL_KEYS];
       const row = headers.map(h => `"${String(lastSubmittedPayload[h] ?? "").replace(/"/g, '""')}"`);
@@ -769,13 +909,39 @@
       a.download = "DCOS_Survey_Response.csv";
       a.click();
       URL.revokeObjectURL(url);
+    }
+
+    downloadCsvBtn.addEventListener("click", exportLastCsv);
+    modalCsvBtn.addEventListener("click", exportLastCsv);
+    closeSubmitModalBtn.addEventListener("click", closeSubmitPopupAndReset);
+    submitModal.addEventListener("click", (e) => {
+      if (e.target === submitModal) closeSubmitPopupAndReset();
     });
 
-    const infoModal = document.getElementById("infoModal");
-    document.getElementById("openInfoBtn").addEventListener("click", () => infoModal.classList.add("open"));
-    document.getElementById("closeInfoBtn").addEventListener("click", () => infoModal.classList.remove("open"));
-    infoModal.addEventListener("click", (e) => { if (e.target === infoModal) infoModal.classList.remove("open"); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") infoModal.classList.remove("open"); });
+    document.getElementById("openInfoBtn").addEventListener("click", () => {
+      setBackdropBlur(true);
+      infoModal.classList.add("open");
+    });
+    document.getElementById("closeInfoBtn").addEventListener("click", () => {
+      infoModal.classList.remove("open");
+      setBackdropBlur(false);
+    });
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) {
+        infoModal.classList.remove("open");
+        setBackdropBlur(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (submitModal.classList.contains("open")) closeSubmitPopupAndReset();
+        if (infoModal.classList.contains("open")) {
+          infoModal.classList.remove("open");
+          setBackdropBlur(false);
+        }
+      }
+    });
 
     renderCurrentSection();
     fetchRespondentCount();
